@@ -1,0 +1,11 @@
+# Windows VM recreation of the macOS thales environment with HFSS support.
+# Conda resolves Windows-compatible builds; Quantum Metal is installed through pip.
+name: thales-hfss
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - ipykernel
+  - pip
+  - pip:
+      - "quantum-metal[gui,ansys]==0.10.2"
