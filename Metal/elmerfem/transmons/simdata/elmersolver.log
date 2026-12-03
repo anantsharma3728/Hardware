@@ -1,0 +1,144 @@
+ELMER SOLVER (v 26.2) STARTED AT: 2026/12/03 13:08:12
+ParCommInit: Initialize #PEs: 1
+MAIN: 
+MAIN: =============================================================
+MAIN: ElmerSolver finite element software, Welcome!
+MAIN: This program is free software licensed under (L)GPL
+MAIN: Copyright 1st April 1995 - , CSC - IT Center for Science Ltd.
+MAIN: Webpage http://www.csc.fi/elmer, Email elmeradm@csc.fi
+MAIN: Version: 26.2-unknown (Rev: unknown, Compiled: 2026-04-28)
+MAIN:  Running one task without MPI parallelization.
+MAIN:  Running with just one thread per task.
+MAIN: =============================================================
+MAIN: 
+MAIN: 
+MAIN: -------------------------------------
+MAIN: Reading Model: case.sif
+LoadInputFile: Scanning input file: case.sif
+LoadInputFile: Scanning only size info
+LoadInputFile: First time visiting
+LoadInputFile: Reading base load of sif file
+LoadInputFile: Loading input file: case.sif
+LoadInputFile: Reading base load of sif file
+LoadInputFile: Number of BCs: 7
+LoadInputFile: Number of Body Forces: 0
+LoadInputFile: Number of Initial Conditions: 0
+LoadInputFile: Number of Materials: 2
+LoadInputFile: Number of Equations: 1
+LoadInputFile: Number of Solvers: 2
+LoadInputFile: Number of Bodies: 2
+ElmerMeshReader: Base mesh name: ./.
+LoadMesh: Elapsed REAL time:     0.4459 (s)
+MAIN: -------------------------------------
+OptimizeBandwidth: Initial bandwidth for electrostatics: 107056
+OptimizeBandwidth: Optimized bandwidth for electrostatics: 9041
+MAIN: Number of timesteps to be saved: 1
+MAIN: 
+MAIN: -------------------------------------
+MAIN:  Steady state iteration:            1
+MAIN: -------------------------------------
+MAIN: 
+StatElecSolver: -------------------------------------
+StatElecSolver: Electrostatics solver:
+StatElecSolver: -------------------------------------
+StatElecSolver: Electrostatic iteration: 1
+StatElecSolver:    Assembly:  59 % done
+ Number of permutation BCs
+ Capacitance body:           1 no         780
+ Capacitance body:           2 no         714
+ Capacitance body:           3 no         715
+ Capacitance body:           4 no        2323
+ Capacitance body:           5 no        2320
+StatElecSolver:  Assembly (s)          :   1.6547769999999999
+      10 0.1029E-02
+      20 0.4819E-04
+      30 0.2309E-05
+      40 0.7517E-07
+      50 0.1363E-07
+      60 0.3696E-10
+      60 0.3696E-10
+ComputeChange: NS (ITER=1) (NRM,RELC): ( 0.12927269      2.0000000     ) :: electrostatics
+StatElecSolver:  Solve (s)             :  0.54086299999999987
+StatElecSolver:  Tot. Electric Energy  :   3.7362877791328646E-003
+StatElecSolver: Electrostatic iteration: 2
+StatElecSolver:  Assembly (s)          :  0.18565300000000029
+      10 0.6121E-03
+      20 0.2212E-04
+      30 0.1934E-05
+      40 0.8363E-06
+      50 0.8569E-08
+      57 0.5134E-10
+ComputeChange: NS (ITER=2) (NRM,RELC): ( 0.11619731     0.10653344     ) :: electrostatics
+StatElecSolver:  Solve (s)             :  0.52629899999999985
+StatElecSolver:  Tot. Electric Energy  :   3.4841601050665302E-003
+StatElecSolver: Electrostatic iteration: 3
+StatElecSolver:  Assembly (s)          :  0.18226100000000045
+      10 0.9591E-04
+      20 0.8894E-05
+      30 0.2129E-06
+      40 0.1876E-07
+      50 0.8438E-10
+      50 0.8438E-10
+ComputeChange: NS (ITER=3) (NRM,RELC): ( 0.11593729     0.22401802E-02 ) :: electrostatics
+StatElecSolver:  Solve (s)             :  0.45729200000000070
+StatElecSolver:  Tot. Electric Energy  :   3.4531928799757324E-003
+StatElecSolver: Electrostatic iteration: 4
+StatElecSolver:  Assembly (s)          :  0.19415100000000063
+      10 0.6473E-03
+      20 0.1750E-03
+      30 0.2466E-04
+      40 0.2328E-06
+      50 0.1888E-08
+      57 0.4501E-10
+ComputeChange: NS (ITER=4) (NRM,RELC): ( 0.21134143     0.58301458     ) :: electrostatics
+StatElecSolver:  Solve (s)             :  0.52693599999999918
+StatElecSolver:  Tot. Electric Energy  :   6.2549888927964075E-003
+StatElecSolver: Electrostatic iteration: 5
+StatElecSolver:  Assembly (s)          :  0.18592899999999979
+      10 0.2185E-03
+      20 0.1227E-04
+      30 0.1841E-05
+      40 0.1052E-07
+      50 0.4746E-08
+      58 0.6287E-10
+ComputeChange: NS (ITER=5) (NRM,RELC): ( 0.21452211     0.14937561E-01 ) :: electrostatics
+StatElecSolver:  Solve (s)             :  0.54552800000000090
+StatElecSolver:  Tot. Electric Energy  :   5.8724221183125555E-003
+StatElecSolver: Capacitance matrix computation performed (i,j,C_ij)
+StatElecSolver:   1  1    5.12627E-03
+StatElecSolver:   1  2    2.45973E-05
+StatElecSolver:   1  3    2.45745E-05
+StatElecSolver:   1  4    2.05768E-04
+StatElecSolver:   1  5    2.09252E-03
+StatElecSolver:   2  2    4.88465E-03
+StatElecSolver:   2  3    3.40408E-05
+StatElecSolver:   2  4    1.83907E-03
+StatElecSolver:   2  5    1.86845E-04
+StatElecSolver:   3  3    4.82415E-03
+StatElecSolver:   3  4    1.83803E-03
+StatElecSolver:   3  5    1.86459E-04
+StatElecSolver:   4  4    4.42915E-03
+StatElecSolver:   4  5    4.20638E-03
+StatElecSolver:   5  5    5.08184E-03
+StatElecSolver: Capacitance matrix was saved to file cap_matrix.txt
+ComputeChange: SS (ITER=1) (NRM,RELC): ( 0.21452211      2.0000000     ) :: electrostatics
+ResultOutputSolver: -------------------------------------
+ResultOutputSolver: Saving with prefix: case
+CreateListForSaving: Field Variables for Saving
+ResultOutputSolver: Saving in gmsh 2.0 (.msh) format
+SaveGmshOutput: Saving results in Gmsh format
+SaveGmshOutput: Saving results to file: ./case.msh
+SaveGmshOutput: Writing the mesh nodes
+SaveGmshOutput: Writing the mesh elements
+SaveGmshOutput: Writing the nodal data
+SaveGmshOutput: Gmsh output complete
+ResultOutputSolver: -------------------------------------
+WritePostFile: Saving results in ElmerPost format to file ./case.ep
+SaveResult: -----------------------------------------
+SaveResult: Saving results to file: ./case.result
+SaveResult: Done writing results file
+SaveResult: -----------------------------------------
+MAIN: *** Elmer Solver: ALL DONE ***
+MAIN: The end
+SOLVER TOTAL TIME(CPU,REAL):        12.99       13.62
+ELMER SOLVER FINISHED AT: 2026/12/03 13:08:25
