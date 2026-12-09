@@ -1,0 +1,118 @@
+!------ Skeleton for body section -----
+Body 1
+  Name = Q1_readout_wire
+End
+
+Body 2
+  Name = clt_prime_cpw
+End
+
+Body 3
+  Name = clt_second_cpw
+End
+
+Body 4
+  Name = feed_R_trace
+End
+
+Body 5
+  Name = feed_L_trace
+End
+
+Body 6
+  Name = readout_res_trace
+End
+
+Body 7
+  Name = Q1_pad_top
+End
+
+Body 8
+  Name = Q1_pad_bot
+End
+
+Body 9
+  Name = Q1_readout_connector_pad
+End
+
+Body 10
+  Name = LP1_launch_pad
+End
+
+Body 11
+  Name = LP2_launch_pad
+End
+
+Body 12
+  Name = ground_plane_(layer 1)
+End
+
+Body 13
+  Name = dielectric_(layer 3)
+End
+
+Body 14
+  Name = vacuum_box
+End
+
+!------ Skeleton for boundary section -----
+Boundary Condition 1
+  Name = Q1_readout_wire_sfs
+End
+
+Boundary Condition 2
+  Name = clt_prime_cpw_sfs
+End
+
+Boundary Condition 3
+  Name = clt_second_cpw_sfs
+End
+
+Boundary Condition 4
+  Name = feed_R_trace_sfs
+End
+
+Boundary Condition 5
+  Name = feed_L_trace_sfs
+End
+
+Boundary Condition 6
+  Name = readout_res_trace_sfs
+End
+
+Boundary Condition 7
+  Name = Q1_pad_top_sfs
+End
+
+Boundary Condition 8
+  Name = Q1_pad_bot_sfs
+End
+
+Boundary Condition 9
+  Name = Q1_readout_connector_pad_sfs
+End
+
+Boundary Condition 10
+  Name = LP1_launch_pad_sfs
+End
+
+Boundary Condition 11
+  Name = LP2_launch_pad_sfs
+End
+
+Boundary Condition 12
+  Name = Q1_rect_jj
+End
+
+Boundary Condition 13
+  Name = ground_plane_(layer 1)_sfs
+End
+
+Boundary Condition 14
+  Name = dielectric_(layer 3)_sfs
+End
+
+Boundary Condition 15
+  Name = vacuum_box_sfs
+End
+

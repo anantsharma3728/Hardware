@@ -1,0 +1,139 @@
+ELMER SOLVER (v 26.2) STARTED AT: 2026/12/04 16:47:35
+ParCommInit: Initialize #PEs: 1
+MAIN: 
+MAIN: =============================================================
+MAIN: ElmerSolver finite element software, Welcome!
+MAIN: This program is free software licensed under (L)GPL
+MAIN: Copyright 1st April 1995 - , CSC - IT Center for Science Ltd.
+MAIN: Webpage http://www.csc.fi/elmer, Email elmeradm@csc.fi
+MAIN: Version: 26.2-unknown (Rev: unknown, Compiled: 2026-04-28)
+MAIN:  Running one task without MPI parallelization.
+MAIN:  Running with just one thread per task.
+MAIN: =============================================================
+MAIN: 
+MAIN: 
+MAIN: -------------------------------------
+MAIN: Reading Model: case.sif
+LoadInputFile: Scanning input file: case.sif
+LoadInputFile: Scanning only size info
+LoadInputFile: First time visiting
+LoadInputFile: Reading base load of sif file
+LoadInputFile: Loading input file: case.sif
+LoadInputFile: Reading base load of sif file
+LoadInputFile: Number of BCs: 7
+LoadInputFile: Number of Body Forces: 0
+LoadInputFile: Number of Initial Conditions: 0
+LoadInputFile: Number of Materials: 2
+LoadInputFile: Number of Equations: 1
+LoadInputFile: Number of Solvers: 2
+LoadInputFile: Number of Bodies: 2
+ElmerMeshReader: Base mesh name: ./.
+LoadMesh: Elapsed REAL time:     0.1723 (s)
+MAIN: -------------------------------------
+OptimizeBandwidth: Initial bandwidth for electrostatics: 48375
+OptimizeBandwidth: Optimized bandwidth for electrostatics: 3826
+MAIN: Number of timesteps to be saved: 1
+MAIN: 
+MAIN: -------------------------------------
+MAIN:  Steady state iteration:            1
+MAIN: -------------------------------------
+MAIN: 
+StatElecSolver: -------------------------------------
+StatElecSolver: Electrostatics solver:
+StatElecSolver: -------------------------------------
+StatElecSolver: Electrostatic iteration: 1
+ Number of permutation BCs
+ Capacitance body:           1 no         308
+ Capacitance body:           2 no         266
+ Capacitance body:           3 no         266
+ Capacitance body:           4 no         835
+ Capacitance body:           5 no         835
+StatElecSolver:  Assembly (s)          :  0.79165500000000000
+      10 0.3314E-03
+      20 0.9605E-04
+      30 0.2311E-06
+      40 0.2524E-07
+      50 0.2398E-10
+      50 0.2398E-10
+ComputeChange: NS (ITER=1) (NRM,RELC): ( 0.10026150      2.0000000     ) :: electrostatics
+StatElecSolver:  Solve (s)             :  0.20848999999999984
+StatElecSolver:  Tot. Electric Energy  :   4.7748053841425459E-003
+StatElecSolver: Electrostatic iteration: 2
+StatElecSolver:  Assembly (s)          :   9.8063000000000011E-002
+      10 0.1620E-03
+      20 0.8290E-05
+      30 0.8161E-06
+      40 0.2900E-07
+      50 0.1711E-09
+      51 0.3627E-10
+ComputeChange: NS (ITER=2) (NRM,RELC): ( 0.89302037E-01 0.11562839     ) :: electrostatics
+StatElecSolver:  Solve (s)             :  0.21289200000000008
+StatElecSolver:  Tot. Electric Energy  :   4.6048129894712799E-003
+StatElecSolver: Electrostatic iteration: 3
+StatElecSolver:  Assembly (s)          :   9.6026000000000167E-002
+      10 0.1638E-03
+      20 0.8115E-05
+      30 0.1017E-06
+      40 0.7233E-09
+      45 0.2318E-10
+ComputeChange: NS (ITER=3) (NRM,RELC): ( 0.89218028E-01 0.94117716E-03 ) :: electrostatics
+StatElecSolver:  Solve (s)             :  0.18804700000000008
+StatElecSolver:  Tot. Electric Energy  :   4.6803143247585261E-003
+StatElecSolver: Electrostatic iteration: 4
+StatElecSolver:  Assembly (s)          :   9.8745000000000083E-002
+      10 0.2334E-01
+      20 0.4744E-04
+      30 0.2153E-05
+      40 0.9611E-08
+      47 0.8154E-10
+ComputeChange: NS (ITER=4) (NRM,RELC): ( 0.17019329     0.62430013     ) :: electrostatics
+StatElecSolver:  Solve (s)             :  0.19494599999999984
+StatElecSolver:  Tot. Electric Energy  :   6.8314368619065650E-003
+StatElecSolver: Electrostatic iteration: 5
+StatElecSolver:  Assembly (s)          :   9.6468999999999916E-002
+      10 0.1235E-03
+      20 0.5915E-05
+      30 0.1794E-06
+      40 0.1348E-08
+      47 0.9427E-10
+ComputeChange: NS (ITER=5) (NRM,RELC): ( 0.17310392     0.16956928E-01 ) :: electrostatics
+StatElecSolver:  Solve (s)             :  0.19598400000000016
+StatElecSolver:  Tot. Electric Energy  :   6.3404197412188588E-003
+StatElecSolver: Capacitance matrix computation performed (i,j,C_ij)
+StatElecSolver:   1  1    6.78180E-03
+StatElecSolver:   1  2    2.64725E-05
+StatElecSolver:   1  3    2.62082E-05
+StatElecSolver:   1  4    2.14298E-04
+StatElecSolver:   1  5    2.50210E-03
+StatElecSolver:   2  2    6.76181E-03
+StatElecSolver:   2  3    3.73189E-05
+StatElecSolver:   2  4    2.19198E-03
+StatElecSolver:   2  5    1.92979E-04
+StatElecSolver:   3  3    6.92672E-03
+StatElecSolver:   3  4    2.17932E-03
+StatElecSolver:   3  5    1.91996E-04
+StatElecSolver:   4  4    4.45614E-03
+StatElecSolver:   4  5    4.62949E-03
+StatElecSolver:   5  5    5.17352E-03
+StatElecSolver: Capacitance matrix was saved to file cap_matrix.txt
+ComputeChange: SS (ITER=1) (NRM,RELC): ( 0.17310392      2.0000000     ) :: electrostatics
+ResultOutputSolver: -------------------------------------
+ResultOutputSolver: Saving with prefix: case
+CreateListForSaving: Field Variables for Saving
+ResultOutputSolver: Saving in gmsh 2.0 (.msh) format
+SaveGmshOutput: Saving results in Gmsh format
+SaveGmshOutput: Saving results to file: ./case.msh
+SaveGmshOutput: Writing the mesh nodes
+SaveGmshOutput: Writing the mesh elements
+SaveGmshOutput: Writing the nodal data
+SaveGmshOutput: Gmsh output complete
+ResultOutputSolver: -------------------------------------
+WritePostFile: Saving results in ElmerPost format to file ./case.ep
+SaveResult: -----------------------------------------
+SaveResult: Saving results to file: ./case.result
+SaveResult: Done writing results file
+SaveResult: -----------------------------------------
+MAIN: *** Elmer Solver: ALL DONE ***
+MAIN: The end
+SOLVER TOTAL TIME(CPU,REAL):         5.62        5.79
+ELMER SOLVER FINISHED AT: 2026/12/04 16:47:41

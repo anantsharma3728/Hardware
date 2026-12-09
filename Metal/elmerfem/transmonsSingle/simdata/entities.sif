@@ -77,14 +77,18 @@ Boundary Condition 8
 End
 
 Boundary Condition 9
-  Name = ground_plane_(layer 1)_sfs
+  Name = Q1_rect_jj
 End
 
 Boundary Condition 10
-  Name = dielectric_(layer 3)_sfs
+  Name = ground_plane_(layer 1)_sfs
 End
 
 Boundary Condition 11
+  Name = dielectric_(layer 3)_sfs
+End
+
+Boundary Condition 12
   Name = vacuum_box_sfs
 End
 

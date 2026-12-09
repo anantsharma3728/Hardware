@@ -1,0 +1,637 @@
+\documentclass[11pt,a4paper]{article}
+
+% Compile with XeLaTeX (latexmk -xelatex LOM_Theory_Notes.tex).
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Palatino}
+\setsansfont{Avenir Next}
+\setmonofont{Menlo}[Scale=MatchLowercase]
+\setmathfont{STIX Two Math}
+
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+\usepackage{siunitx}
+\sisetup{per-mode=symbol,detect-all}
+\setlength{\emergencystretch}{1.5em}
+\usepackage{booktabs,tabularx,array}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\setlist{itemsep=3pt,topsep=5pt}
+\usepackage{listings}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{203047}
+\definecolor{accent}{HTML}{167C80}
+\definecolor{papergray}{HTML}{F3F5F7}
+\definecolor{codegreen}{HTML}{276749}
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{papergray},
+  frame=single,
+  rulecolor=\color{black!10},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  xleftmargin=5pt,
+  xrightmargin=5pt,
+  aboveskip=7pt,
+  belowskip=7pt
+}
+\usepackage{fancyhdr}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=authoryear,sorting=nyt,maxbibnames=6]{biblatex}
+\addbibresource{LOM_Theory_Notes.bib}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=ink,
+  citecolor=accent,
+  urlcolor=accent,
+  pdftitle={Understanding Qiskit Metal LOM Analysis},
+  pdfauthor={Anant}
+}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily Superconducting-circuit notes}
+\fancyhead[R]{\small\sffamily LOM analysis}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\newtcolorbox{keyidea}[1][]{
+  enhanced,breakable,colback=accent!5,colframe=accent!55!black,
+  boxrule=0.6pt,arc=2mm,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,
+  #1
+}
+\newtcolorbox{notebox}[1][]{
+  enhanced,breakable,colback=papergray,colframe=ink!35,
+  boxrule=0.5pt,arc=2mm,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,
+  #1
+}
+
+\newcommand{\EJ}{E_{\mathrm J}}
+\newcommand{\EC}{E_{\mathrm C}}
+\newcommand{\PhiJ}{\Phi_{\mathrm J}}
+\newcommand{\phizero}{\phi_0}
+\newcommand{\Ceff}{C_{\mathrm{eff}}}
+\newcommand{\dd}{\,\mathrm d}
+
+\title{From Elmer's Capacitance Matrix to a Transmon Spectrum\\[3pt]
+\large A step-by-step guide to Qiskit Metal's LOM analysis}
+\author{Notes based on the user's \texttt{transmons\_elmer.ipynb}}
+\date{4 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+These notes explain how the lumped-oscillator-model (LOM) analysis in a Qiskit Metal notebook turns an electrostatic capacitance matrix into subsystem Hamiltonians, coupling coefficients, transition frequencies, anharmonicities, and readout dispersive shifts. The circuit-quantization foundations follow Rasmussen et al.'s \emph{The superconducting circuit companion}; the modular reduction and loaded-transmission-line treatment follow Minev et al.'s LOM paper. The derivations are mapped to the notebook's cells and saved numerical parameters.
+\end{abstract}
+
+\tableofcontents
+\bigskip
+
+\begin{notebox}
+\textbf{Notebook-state note.} In the saved notebook, cell 24 currently contains \texttt{NameError: composite\_sys not defined}, while cells 25--27 contain outputs from other executions. Numerical outputs quoted below are therefore identified as saved or independently evaluated examples; they should not be treated as one freshly verified notebook run.
+\end{notebox}
+
+\section{What the notebook is modeling}
+
+In cells 18--20, the composite system contains one transmon, with junction node \texttt{j1}, and three \texttt{TL\_RESONATOR} subsystems named \texttt{coup1\_sys}, \texttt{coup2\_sys}, and \texttt{readout\_sys}. Their assigned resonator frequencies are \SI{7.4}{\giga\hertz}, \SI{7.2}{\giga\hertz}, and \SI{7.0}{\giga\hertz}. Thus, within this model, the two ``couplers'' are resonant modes rather than only static coupling pads. The notebook contains one transmon, not two.
+
+\section{Theory-to-code map}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.25\textwidth} X X}
+\toprule
+\textbf{Notebook stage} & \textbf{Mathematics} & \textbf{Where the theory comes from} \\
+\midrule
+Elmer capacitance extraction & Maxwell matrix from conductor geometry and dielectric properties & Electrostatics; LOM paper Sec. II.2 \\
+JJ and cell definition & Add junction inductance, junction capacitance, and nonlinear dipole coordinate & Circuit graph and cell model; LOM paper Sec. II \\
+CircuitGraph reduction & Basis transformation and Schur-complement elimination & LOM paper Eqs. (5)--(8) \\
+Transmon builder & Convert effective $L_J,C$ to $E_J,E_C$; diagonalize charge-basis Hamiltonian & Companion Secs. IV, VII, XI.1.2 \\
+Transmission-line builder & Loaded-line mode and charge zero-point fluctuation & LOM paper Sec. III \\
+Composite Hamiltonian & Add pairwise capacitive interactions and diagonalize product space & LOM paper Sec. II; Companion Secs. V and VII \\
+\bottomrule
+\end{tabularx}
+\caption{The general circuit-quantization path is described in the Companion. The modular cell reduction and loaded-line model are specific to the LOM formulation and its implementation.}
+\end{table}
+
+Rasmussen et al. recommend Sections II--V and VII as a route from a circuit diagram to a quantized model. Minev et al. provide the LOM-specific matrix reduction and transmission-line construction \parencite{rasmussen2021,minev2021}.
+
+\section{Step 1: From geometry to a capacitance matrix}
+
+\subsection{Node flux and capacitive energy}
+
+Assign a flux coordinate to each node:
+\begin{equation}
+  \Phi_n(t)=\int_{-\infty}^{t}V_n(t')\,\dd t',
+  \qquad V_n=\dot\Phi_n.
+\end{equation}
+For a capacitor,
+\begin{equation}
+  U_C=\frac12 CV^2=\frac12 C\dot\Phi^{\,2}.
+\end{equation}
+For many nodes, collect the fluxes into a vector and write
+\begin{equation}
+  T_C=\frac12\dot{\boldsymbol\Phi}^{\,T}
+  \mathbf C\dot{\boldsymbol\Phi}.
+  \label{eq:capacitive-lagrangian}
+\end{equation}
+This is the capacitive, or ``kinetic,'' part of the circuit Lagrangian. The node-flux and energy definitions are developed in Sections II and III of the Companion \parencite{rasmussen2021}.
+
+\subsection{What Elmer supplies}
+
+Elmer solves the electrostatic field problem for the conductor and dielectric geometry. The extracted Maxwell capacitance matrix relates conductor charges and voltages:
+\begin{equation}
+  \mathbf Q=\mathbf C_M\mathbf V.
+\end{equation}
+In the Maxwell convention, an off-diagonal entry between distinct conductors is the negative mutual capacitance,
+\begin{equation}
+  (C_M)_{ij}=-C^{\mathrm{mutual}}_{ij}, \qquad i\ne j.
+\end{equation}
+The diagonal entry includes the conductor's total capacitance to the other conductors and the reference conductor. This convention and conversion from a Maxwell matrix to a circuit capacitance matrix are described in Sec. II.2 of the LOM paper \parencite{minev2021}.
+
+Elmer therefore supplies geometry-dependent, linear electrostatics. It does not calculate the Josephson energy of the tunnel junction. In the notebook, the junction is supplied separately as a lumped nonlinear circuit element.
+
+\section{Step 2: Add the junction and choose coordinates}
+
+Cell 18 specifies the junction inductance, label, and capacitance:
+\begin{lstlisting}[language=Python]
+ind_dict = {("Q1_pad_top", "Q1_pad_bot"): 12}  # nH
+jj_dict  = {("Q1_pad_top", "Q1_pad_bot"): "j1"}
+cj_dict  = {("Q1_pad_top", "Q1_pad_bot"): 2}   # fF
+\end{lstlisting}
+
+The branch flux across the junction is
+\begin{equation}
+  \PhiJ=\Phi_{\mathrm{top}}-\Phi_{\mathrm{bot}}.
+\end{equation}
+The Josephson potential is
+\begin{equation}
+  U_J=-\EJ\cos\varphi_J,
+  \qquad \varphi_J=\frac{\PhiJ}{\phizero},
+  \qquad \phizero=\frac{\hbar}{2e}.
+\end{equation}
+The Josephson inductance is the small-signal inductance around the operating point. From $L_J=\phizero/I_c$ and $E_J=I_c\phizero$,
+\begin{equation}
+  \EJ=\frac{\phizero^2}{L_J}.
+  \label{eq:ej-lj}
+\end{equation}
+The \SI{2}{\femto\farad} value adds the junction's shunt capacitance to the linear capacitance model. The geometric gap may appear in the layout, but the tunnel barrier itself is not resolved by the electrostatic mesh.
+
+The LOM method changes from ordinary conductor-node coordinates to coordinates that explicitly include junction-branch fluxes. If $\mathbf S_n$ is the coordinate transformation, the matrices transform as
+\begin{equation}
+  \mathbf C=\mathbf S_n^T\mathbf C_n\mathbf S_n,
+  \qquad
+  \mathbf L^{-1}=\mathbf S_n^T\mathbf L_n^{-1}\mathbf S_n.
+  \label{eq:basis-transform}
+\end{equation}
+This explains why the reduced matrices are not simply the raw Elmer matrix with a couple of rows removed \parencite{minev2021}.
+
+\section{Step 3: Eliminate passive coordinates}
+
+The notebook's printed circuit graph has five coordinates before reduction:
+\begin{lstlisting}
+['j1', 'Q1_pad_bot', 'coupler1', 'coupler2', 'readout']
+\end{lstlisting}
+and four kept coordinates afterward:
+\begin{lstlisting}
+['j1', 'coupler1', 'coupler2', 'readout']
+\end{lstlisting}
+The reduction removes coordinates that do not represent independent dynamical degrees of freedom in the selected inductive model, while connector nodes listed in \texttt{nodes\_force\_keep} are retained.
+
+Let $\mathbf S_r$ select the coordinates to eliminate and $\mathbf S_k$ select those to retain. The reduced capacitance matrix used by LOM is
+\begin{equation}
+\mathbf C_k=\mathbf S_k^T\left[
+\mathbf C-\mathbf C\mathbf S_r
+(\mathbf S_r^T\mathbf C\mathbf S_r)^{-1}
+\mathbf S_r^T\mathbf C
+\right]\mathbf S_k.
+\label{eq:lom-schur}
+\end{equation}
+This is a Schur-complement reduction \parencite[Eq. (7b)]{minev2021}.
+
+\subsection{Why this is a Schur complement}
+
+For a simple partition into retained coordinates $a$ and an eliminated coordinate $b$, write
+\begin{equation}
+  \mathbf C=\begin{bmatrix}C_{aa}&C_{ab}\\C_{ba}&C_{bb}\end{bmatrix}.
+\end{equation}
+The capacitive energy is
+\begin{equation}
+T_C=\frac12
+\begin{bmatrix}\dot\Phi_a&\dot\Phi_b\end{bmatrix}
+\mathbf C
+\begin{bmatrix}\dot\Phi_a\\\dot\Phi_b\end{bmatrix}.
+\end{equation}
+Eliminating $b$ means choosing its passive response to minimize this energy at fixed $\dot\Phi_a$. Differentiating with respect to $\dot\Phi_b$ gives
+\begin{align}
+  C_{ba}\dot\Phi_a+C_{bb}\dot\Phi_b&=0,\\
+  \dot\Phi_b&=-C_{bb}^{-1}C_{ba}\dot\Phi_a.
+\end{align}
+Substituting this expression into $T_C$ yields
+\begin{equation}
+T_{C,\mathrm{eff}}
+=\frac12\dot\Phi_a^T
+\left(C_{aa}-C_{ab}C_{bb}^{-1}C_{ba}\right)
+\dot\Phi_a.
+\end{equation}
+The matrix in parentheses is the Schur complement. It captures how the eliminated coordinate changes the effective capacitance seen by the retained coordinates. Schur-complement elimination is standard linear algebra; its use with a modular circuit partition is part of the LOM formulation.
+
+Your reduced matrix, in fF, is
+\begin{equation}
+\mathbf C_k\approx
+\begin{bmatrix}
+74.344&-6.885&-6.890& 8.875\\
+-6.885&58.973&-2.581&-2.817\\
+-6.890&-2.581&59.401&-2.823\\
+8.875&-2.817&-2.823&62.642
+\end{bmatrix}.
+\label{eq:ck-user}
+\end{equation}
+This is a reduced, transformed matrix. Its off-diagonal entries should not be read as the physical mutual capacitance between two pads. The raw Maxwell matrix has that direct mutual-capacitance interpretation; this reduced matrix has undergone coordinate changes and elimination.
+
+\section{Step 4: Why the inverse capacitance matrix matters}
+
+The charge vector conjugate to the flux vector is
+\begin{equation}
+  \mathbf Q
+  =\frac{\partial\mathcal L}{\partial\dot{\boldsymbol\Phi}}
+  =\mathbf C_k\dot{\boldsymbol\Phi}.
+\end{equation}
+Thus $\dot{\boldsymbol\Phi}=\mathbf C_k^{-1}\mathbf Q$. The Legendre transform gives the charging part of the Hamiltonian:
+\begin{equation}
+  H_C=\frac12\mathbf Q^T\mathbf C_k^{-1}\mathbf Q.
+  \label{eq:ham-cap}
+\end{equation}
+Therefore, charging energies and capacitive interactions in the Hamiltonian come from the inverse of the reduced capacitance matrix. This follows from the general Lagrangian-to-Hamiltonian derivation in Companion Section III.4 \parencite{rasmussen2021}.
+
+\subsection{A two-node worked example}
+
+Suppose two nodes have capacitances $C_1,C_2$ to ground and mutual capacitance $C_m$. Their nodal capacitance matrix is
+\begin{equation}
+\mathbf C=
+\begin{bmatrix}
+C_1+C_m&-C_m\\
+-C_m&C_2+C_m
+\end{bmatrix}.
+\end{equation}
+Its determinant is
+\begin{align}
+D&=(C_1+C_m)(C_2+C_m)-C_m^2\\
+ &=C_1C_2+C_m(C_1+C_2),
+\end{align}
+and its inverse is
+\begin{equation}
+\mathbf C^{-1}=\frac1D
+\begin{bmatrix}
+C_2+C_m&C_m\\
+C_m&C_1+C_m
+\end{bmatrix}.
+\end{equation}
+Expanding Eq. \eqref{eq:ham-cap} gives
+\begin{equation}
+H_C=\frac12(C^{-1})_{11}Q_1^2
++\frac12(C^{-1})_{22}Q_2^2
++(C^{-1})_{12}Q_1Q_2.
+\end{equation}
+The last term couples the nodes. In a larger circuit, Qiskit Metal applies the same matrix operations to all retained coordinates.
+
+\section{Step 5: Calculate the transmon parameters}
+
+The code uses the diagonal of $\mathbf C_k^{-1}$ to define a subsystem's effective capacitance. For \texttt{j1},
+\begin{equation}
+  (C_k^{-1})_{j1,j1}=0.01396784\ {\rm fF}^{-1},
+\end{equation}
+so
+\begin{equation}
+  C_{J,\mathrm{eff}}
+  =\frac{1}{(C_k^{-1})_{j1,j1}}
+  =71.593\ {\rm fF}.
+\end{equation}
+The charging energy is
+\begin{equation}
+  E_C=\frac{e^2}{2C_{J,\mathrm{eff}}},
+  \qquad
+  \frac{E_C}{h}
+  =\frac{e^2}{2hC_{J,\mathrm{eff}}}
+  =270.560\ {\rm MHz}.
+\end{equation}
+Using $L_J=\SI{12}{\nano\henry}$ in Eq. \eqref{eq:ej-lj},
+\begin{equation}
+  \frac{E_J}{h}
+  =\frac{\phizero^2}{hL_J}
+  =13{,}621.793\ {\rm MHz}.
+\end{equation}
+Thus,
+\begin{equation}
+  \frac{E_J}{E_C}
+  =\frac{13{,}621.793}{270.560}
+  =50.347.
+\end{equation}
+
+\subsection{The charge-basis Hamiltonian}
+
+For one transmon, the Hamiltonian is
+\begin{equation}
+  \hat H=4E_C(\hat n-n_g)^2-E_J\cos\hat\varphi,
+  \qquad [\hat\varphi,\hat n]=i.
+  \label{eq:transmon-h}
+\end{equation}
+In the charge basis $\{|n\rangle\}$, where $n$ is an integer,
+\begin{equation}
+\frac{\langle n|\hat H|n'\rangle}{h}
+=4\frac{E_C}{h}(n-n_g)^2\delta_{nn'}
+-\frac{E_J}{2h}
+\left(\delta_{n,n'+1}+\delta_{n,n'-1}\right).
+\label{eq:charge-matrix}
+\end{equation}
+The charging term is diagonal. The cosine couples neighboring charge states. With \texttt{ncut=22}, the basis contains $n=-22,\ldots,22$, giving a 45-dimensional charge-basis Hamiltonian. `scqubits` diagonalizes this matrix and retains the requested low-energy states. The transmon Hamiltonian and $E_C$ definition correspond to Companion Sec. XI.1.2 \parencite{rasmussen2021}.
+
+For the saved parameters, numerical diagonalization of the isolated transmon gives approximately
+\begin{align*}
+  E_0/h&=-10976.296\ {\rm MHz},\\
+  E_1/h&=-5832.579\ {\rm MHz},\\
+  E_2/h&=-999.599\ {\rm MHz}.
+\end{align*}
+The absolute energy origin is arbitrary; level differences are the observables. In particular,
+\begin{align}
+  f_{01}&=\frac{E_1-E_0}{h}=5143.717\ {\rm MHz},\\
+  f_{12}&=\frac{E_2-E_1}{h}=4832.980\ {\rm MHz},\\
+  \alpha&=f_{12}-f_{01}
+  =\frac{E_2-2E_1+E_0}{h}
+  =-310.737\ {\rm MHz}.
+\end{align}
+
+\subsection{A useful analytic approximation}
+
+For intuition, expand the Josephson cosine around its minimum:
+\begin{equation}
+-E_J\cos\varphi\approx -E_J+\frac{E_J}{2}\varphi^2-
+\frac{E_J}{24}\varphi^4+\cdots.
+\end{equation}
+The quadratic part is a harmonic oscillator with plasma energy $\sqrt{8E_JE_C}$. Keeping the leading quartic correction gives
+\begin{equation}
+  f_{01}\approx\frac{\sqrt{8E_JE_C}-E_C}{h}
+  =5.159\ {\rm GHz},
+  \qquad
+  \alpha\approx-\frac{E_C}{h}=-270.560\ {\rm MHz}.
+\end{equation}
+These are leading-order approximations. The charge-basis numerical calculation retains the full cosine and gives the different values above. The Companion derives the quartic-oscillator picture and the leading transmon anharmonicity in Section V \parencite{rasmussen2021}.
+
+\section{Step 6: What the resonator inputs mean}
+
+Cell 19 assigns each line a frequency $f_{\mathrm{res}}$, characteristic impedance $Z_0=\SI{50}{\ohm}$, and phase velocity $v_p=0.404314c$. The assigned frequencies, \SI{7.4}{\giga\hertz}, \SI{7.2}{\giga\hertz}, and \SI{7.0}{\giga\hertz}, are inputs to the line models.
+
+In LOM, a transmission line is treated as a distributed mode with a load at its end. Its eigenfrequency depends on line length, phase velocity, impedance, and loading capacitance. For a line with an open or shorted far end, the paper gives the characteristic equation
+\begin{equation}
+  \omega_m\frac{L}{v_p}
+  +\arctan\left(\frac{\omega_m}{\omega_L}\right)
+  =m\pi+b\frac{\pi}{2},
+  \qquad
+  \omega_L=\frac{1}{C_LZ_0},
+\end{equation}
+where $b=0$ for an open far end and $b=1$ for a shorted far end \parencite[Sec. III, Eq. (17)]{minev2021}.
+
+Qiskit Metal uses the loaded-line model to estimate the line's charge zero-point fluctuation $Q_{\mathrm{zpf}}$. It then represents each line by one harmonic oscillator. Elmer contributes endpoint capacitance and couplings; the specified $f_{\mathrm{res}}$, $Z_0$, and $v_p$ set the line model. The frequencies are not discovered by a full-wave simulation of the drawn line.
+
+\section{Step 7: How \texttt{compute\_gs()} obtains coupling coefficients}
+
+For two retained coordinates, the capacitive cross-term in the Hamiltonian is
+\begin{equation}
+  H_{ij}=(C_k^{-1})_{ij}Q_iQ_j.
+\end{equation}
+Write each charge as a zero-point amplitude times a dimensionless operator:
+\begin{equation}
+  Q_i=Q_{\mathrm{zpf},i}\hat A_i.
+\end{equation}
+For the transmon, $Q_{\mathrm{zpf}}=2e$ and $\hat A=\hat n$. For a resonator, the operator is the oscillator charge quadrature, proportional to $i(\hat a^\dagger-\hat a)$. The coupling coefficient in ordinary frequency units is
+\begin{equation}
+  g_{ij}
+  =\frac{(C_k^{-1})_{ij}
+  Q_{\mathrm{zpf},i}Q_{\mathrm{zpf},j}}{2\pi\hbar},
+\end{equation}
+with unit conversions applied by the code to report MHz. The saved coupling matrix includes
+\begin{equation}
+  g_{j1,\mathrm{readout}}=-97.338\ {\rm MHz}.
+\end{equation}
+This is the coefficient multiplying the normalized charge operators, not yet a specific transmon transition matrix element. The Qiskit Metal tutorial describes the $g$ coefficients as coming from the capacitance matrix and charge zero-point fluctuations \parencite{metalLOM}.
+
+For the bare transmon, the charge operator has matrix elements
+\begin{equation}
+  |\langle0|\hat n|1\rangle|=1.089795,
+  \qquad
+  |\langle1|\hat n|2\rangle|=1.493218.
+\end{equation}
+The resonator charge quadrature has magnitude-one matrix element between its first two oscillator states. Therefore, approximate transition-specific couplings are
+\begin{align}
+  |g_{01}|&\approx97.338\times1.089795
+  =106.079\ {\rm MHz},\\
+  |g_{12}|&\approx97.338\times1.493218
+  =145.347\ {\rm MHz}.
+\end{align}
+These products interpret the bare transmon transition matrix elements. The composite Hamiltonian uses the charge operator itself, so its diagonalization incorporates these matrix elements directly.
+
+The symbol $g_{12}$ has two common meanings. In Companion Section V, it denotes coupling between mode 1 and mode 2. In transmon--resonator discussions, it often denotes coupling through the transmon's $|1\rangle\leftrightarrow|2\rangle$ transition. The notebook's \texttt{compute\_gs()} output is a matrix of subsystem-pair coefficients; it does not print a transition-specific $g_{12}$ by that name.
+
+\section{Step 8: Diagonalize the composite Hamiltonian}
+
+Cell 23 builds the total Hamiltonian in the product Hilbert space:
+\begin{equation}
+  \hat H_{\mathrm{total}}
+  =\sum_i\hat H_i+\sum_{i<j}\hat H_{ij}.
+\end{equation}
+Your dimensions are 10 transmon levels and 5 levels for each of three oscillators:
+\begin{equation}
+  10\times5\times5\times5=1250
+\end{equation}
+basis states.
+
+The code diagonalizes this coupled Hamiltonian. The energy-extraction function identifies eigenstates by checking which diagonalized state has the largest overlap with each bare state: one excitation in subsystem $i$, or one excitation in both subsystems $i$ and $j$. It then calculates
+\begin{equation}
+  f_{01,i}=\frac{E_{1_i}-E_0}{h}
+\end{equation}
+and, for two different subsystems,
+\begin{equation}
+  \chi_{ij}
+  =\frac{E_{1_i1_j}-E_{1_i}-E_{1_j}+E_0}{h}.
+  \label{eq:chi-cross}
+\end{equation}
+For a transmon's diagonal entry,
+\begin{equation}
+  \chi_{ii}
+  =\frac{E_{2_i}-2E_{1_i}+E_0}{h}
+  =\alpha_i.
+\end{equation}
+Thus the Qiskit Metal \texttt{chi} matrix has anharmonicities on its diagonal and dispersive shifts off diagonal \parencite{metalLOM}.
+
+For the saved readout result, $\chi_{\mathrm{q,r}}=-2.481\ {\rm MHz}$ means
+\begin{equation}
+  (f_r\mid q=1)-(f_r\mid q=0)=-2.481\ {\rm MHz}.
+\end{equation}
+Indeed,
+\begin{align}
+  f_r\mid q=0&=\frac{E_{01}-E_{00}}{h},\\
+  f_r\mid q=1&=\frac{E_{11}-E_{10}}{h},
+\end{align}
+whose difference is exactly Eq. \eqref{eq:chi-cross}. Some sources define $\chi$ as half this separation, so conventions should be checked when comparing numbers.
+
+The saved notebook output reports a dressed transmon frequency of \SI{5.127689}{\giga\hertz} and diagonal $\chi=-305.383\ {\rm MHz}$. These differ from the isolated-transmon numbers because the LOM result includes the three coupled oscillator models.
+
+\section{Connecting Linear Modes, Coupling, Anharmonicity, and Dispersive Shift}
+
+\begin{keyidea}
+The capacitance and inductance model gives the circuit's harmonic modes. The Josephson junction's nonlinear potential is then evaluated in those modes. The resulting quantities answer different questions: \(g\) describes interaction between a selected pair of modes, \(\alpha\) describes the transmon's unequal level spacings, and \(\chi\) describes a state-dependent frequency shift between modes.
+\end{keyidea}
+
+\subsection{The linear modes are the reference system}
+
+The electrostatic capacitance matrix describes how the chip conductors store charge and couple capacitively. The inductance matrix and junction small-signal inductances provide the restoring energy. Together they define a linearized circuit. For a lumped network its equations are
+\begin{equation}
+  \mathbf C\ddot{\boldsymbol\Phi}
+  +\mathbf L^{-1}\boldsymbol\Phi=0,
+  \qquad
+  \mathbf L^{-1}\mathbf v_m
+  =\omega_m^2\mathbf C\mathbf v_m.
+  \label{eq:linear-modes-summary}
+\end{equation}
+Here \(\omega_m\) is the angular frequency of mode \(m\), \(f_m=\omega_m/(2\pi)\), and \(\mathbf v_m\) is its mode shape. The mode shape tells us how much flux or voltage appears at each circuit coordinate. Its normalization also determines the mode's zero-point fluctuations, such as \(\Phi_{\mathrm{zpf},m}\) and \(Q_{\mathrm{zpf},m}\).
+
+This is the meaning of using the linear circuit to analyze the nonlinear system: the linear modes give a convenient oscillator basis and set the scale of quantum fluctuations across each junction. The modes alone do not predict \(\alpha\) or \(\chi\); the Josephson nonlinearity must also be included.
+
+\paragraph{A workflow distinction.}
+When a complete lumped \(L\)-\(C\) network is specified, its normal modes can be obtained from Eq.~\eqref{eq:linear-modes-summary}. In the classic Qiskit Metal LOM workflow, however, the bus and readout resonator frequencies are supplied as parameters (for example, \texttt{freq\_bus} and \texttt{freq\_readout}); the capacitance matrix is used with those frequencies and the junction data to estimate coupling and dispersive shifts. The classic API explicitly takes the resonator frequencies as inputs. In this notebook's newer subsystem workflow, the \texttt{TL\_RESONATOR} builders likewise receive assigned mode frequencies. Thus the capacitance extraction does not, by itself, discover the actual CPW resonance frequencies from the drawn layout. \parencite{metalLOMAPI}
+
+\subsection{The junction contributes the nonlinear correction}
+
+The Josephson potential is
+\begin{equation}
+  U_J=-E_J\cos\varphi_J
+  \approx -E_J+\frac{E_J}{2}\varphi_J^2
+  -\frac{E_J}{24}\varphi_J^4+\cdots.
+  \label{eq:junction-expansion-summary}
+\end{equation}
+The quadratic term is the small-signal Josephson inductance already used to form the linear modes. The quartic and higher terms make the oscillator anharmonic. In a mode basis, the junction phase is a weighted sum of the modes' zero-point phases:
+\begin{equation}
+  \hat\varphi_J
+  =\sum_m \varphi_{J,m}^{\mathrm{zpf}}
+    \bigl(\hat a_m+\hat a_m^\dagger\bigr),
+\end{equation}
+up to the chosen phase and mode normalization. A mode with a larger zero-point phase across the junction generally experiences a stronger Josephson nonlinearity. This is why the mode shapes matter, not just the mode frequencies.
+
+For an isolated transmon with effective capacitance \(C_\Sigma\),
+\begin{equation}
+  E_C=\frac{e^2}{2C_\Sigma},\qquad
+  f_{\mathrm{lin}}\approx\frac{\sqrt{8E_JE_C}}{h},\qquad
+  f_{01}\approx\frac{\sqrt{8E_JE_C}-E_C}{h}.
+\end{equation}
+The first frequency is the harmonic plasma frequency; \(f_{01}\) is the lowest transition after the leading nonlinear correction. For a weakly anharmonic transmon,
+\begin{equation}
+  \alpha=f_{12}-f_{01}
+  =\frac{E_2-2E_1+E_0}{h}
+  \approx-\frac{E_C}{h}.
+  \label{eq:alpha-summary}
+\end{equation}
+If angular frequencies are used instead of ordinary frequencies, divide energy differences by \(\hbar\) rather than \(h\). Exact charge-basis diagonalization retains the full cosine and is more accurate than these leading-order formulas. The transmon's negative \(\alpha\) means its higher transition frequencies decrease: typically \(f_{12}<f_{01}\).
+
+\subsection{What the coupling g measures}
+
+The coupling \(g\) belongs to a particular pair of modes. For two modes \(a\) and \(b\), a common near-resonant interaction is
+\begin{equation}
+  \frac{\hat H_{\mathrm{int}}}{\hbar}
+  =g\bigl(\hat a^\dagger\hat b+\hat a\hat b^\dagger\bigr).
+\end{equation}
+It describes excitation exchange: an excitation in one mode can move to the other. In a weakly capacitively coupled pair of lumped LC oscillators, a useful scale estimate is
+\begin{equation}
+  g\sim\frac{C_c}{2\sqrt{C_aC_b}}\sqrt{\omega_a\omega_b},
+\end{equation}
+where \(C_c\) is their coupling capacitance and \(C_a,C_b\) are effective mode capacitances. This is only an approximation; a full LOM calculation uses the reduced capacitance matrix and the modes' charge zero-point fluctuations.
+
+So \(g\) is not the capacitance itself, and it does not mean every conductor on the chip couples equally to every other conductor. It is an effective interaction rate for a named mode pair, such as transmon--readout, transmon--bus, or bus--bus. Capacitive geometry contributes to \(g\) in this notebook's model, but inductive coupling can also produce a \(g\) in other circuits. A reported \(g/2\pi\) in MHz is the ordinary-frequency version of an angular-rate coupling \(g\) in rad/s.
+
+\subsection{What transmon anharmonicity measures}
+
+The anharmonicity is a property of one nonlinear mode, here the transmon. It compares two adjacent transition frequencies:
+\[
+  \alpha=f_{12}-f_{01}.
+\]
+It is not the strength of the coupling to a readout resonator or bus. For an ideal harmonic oscillator all adjacent spacings are equal, so \(\alpha=0\). For a transmon, the negative quartic term in Eq.~\eqref{eq:junction-expansion-summary} makes the levels progressively closer together, giving \(\alpha<0\). This non-equidistant ladder is what lets us address the \(0\!\to\!1\) transition as a qubit without also strongly driving \(1\!\to\!2\).
+
+\subsection{What the dispersive shift chi measures}
+
+For a transmon coupled to a readout resonator, \(\chi\) describes how the resonator frequency depends on the transmon state. In the dispersive regime, the modes are detuned enough that they do not resonantly exchange real excitations. They still interact through virtual transitions, which shift their energies. Because a transmon is anharmonic, the virtual transitions out of \(|0\rangle\) and \(|1\rangle\) are different, so the resonator gets a different frequency shift in the two qubit states.
+
+Define \(\chi_{\mathrm{half}}\) by writing the effective interaction in the Pauli convention \(\sigma_z=+1\) for \(|1\rangle\) and \(-1\) for \(|0\rangle\):
+\begin{equation}
+  \frac{\hat H_{\mathrm{disp}}}{\hbar}
+  \supset \chi_{\mathrm{half}}\hat a^\dagger\hat a\,\sigma_z.
+\end{equation}
+Then, after absorbing state-independent shifts into \(\bar\omega_r\),
+\begin{equation}
+  \omega_r^{(0)}=\bar\omega_r-\chi_{\mathrm{half}},\qquad
+  \omega_r^{(1)}=\bar\omega_r+\chi_{\mathrm{half}}.
+\end{equation}
+The two conditional resonator frequencies are separated by \(2|\chi_{\mathrm{half}}|\). A probe tone near the resonator therefore produces different transmitted or reflected signals depending on whether the transmon is in \(|0\rangle\) or \(|1\rangle\). The same interaction also shifts the qubit frequency when the resonator contains photons; that part is commonly described as the AC Stark shift.
+
+In the rotating-wave and weak-dispersive approximation, one common signed convention gives
+\begin{equation}
+  \chi_{\mathrm{half}}
+  \approx
+  \frac{g^2\alpha_\omega}
+  {\Delta(\Delta+\alpha_\omega)},\qquad
+  \Delta=\omega_{01}-\omega_r,\qquad
+  \alpha_\omega=\omega_{12}-\omega_{01}.
+  \label{eq:chi-approx-summary}
+\end{equation}
+This formula makes the dependencies explicit: \(\chi\) grows roughly with \(g^2\), depends strongly on detuning, and vanishes in the harmonic limit \(\alpha_\omega\to0\) for a weakly anharmonic oscillator. It is an approximation, not the most general definition. It should not be used close to resonance, where the modes hybridize strongly; the dispersive treatment requires the coupling to be small compared with the relevant detunings, including the detuning to the transmon's \(1\!\to\!2\) transition.
+
+\paragraph{Check the \(\chi\) convention in the output.}
+There are two common quantities both called \(\chi\):
+\begin{equation}
+  \chi_{\mathrm{full}}
+  =\omega_r^{(1)}-\omega_r^{(0)}
+  =2\chi_{\mathrm{half}}.
+\end{equation}
+The classic Qiskit Metal \texttt{chi(g, wr, w01, w12)} helper defines the half-shift convention, while its \texttt{extract\_transmon\_coupled\_Noscillator} routine reports the full splitting \(2\chi\). The newer LOM's off-diagonal \(\chi\)-matrix entries are extracted as conditional energy-difference shifts, while its diagonal entries are subsystem anharmonicities. This matches the cross-shift definition in Eq.~\eqref{eq:chi-cross} above. Always check the exact routine before comparing a value with a paper or another codebase. \parencite{metalLOMAPI,metalLOM}
+
+\subsection{Reading g, alpha, and chi together}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.12\textwidth} X X}
+\toprule
+\textbf{Quantity} & \textbf{Physical question} & \textbf{Main ingredients} \\
+\midrule
+\(g\) & How strongly do these two selected modes exchange excitations? & Coupling capacitance or inductance, mode frequencies, and zero-point charge or flux \\
+\(\alpha\) & How unequal are the transmon's adjacent energy spacings? & Josephson nonlinearity and effective transmon capacitance \\
+\(\chi\) & How much does one mode's frequency depend on the state or occupation of another? & \(g\), detuning, anharmonicity, and the convention used for the reported shift \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+For your chip, the intended interpretation is therefore: Elmer's capacitance matrix informs the capacitive couplings; the junction \(L_J\), \(C_J\), and \(E_J\) set the transmon's linear scale and nonlinearity; the assigned transmission-line frequencies define the bus and readout modes in this LOM setup; \(g\) quantifies mode-to-mode interaction; \(\alpha\) quantifies transmon nonlinearity; and \(\chi\) quantifies the resulting state-dependent frequency shift used for dispersive readout. The LOM values are predictions of this reduced circuit model, not direct measurements of the fabricated chip.
+
+\section{Which parts are standard, and which belong to LOM?}
+
+The underlying physics and mathematics are established methods: Maxwell capacitance extraction, flux-coordinate circuit quantization, Legendre transforms, canonical commutation relations, charge-basis transmon diagonalization, and coupled-Hamiltonian diagonalization. The Companion develops the general route from circuit diagram to quantized Hamiltonian \parencite{rasmussen2021}.
+
+LOM's modular organization is a particular method: partition the device into cells, extract their electromagnetic parameters, reduce the combined matrices, and connect familiar subsystem models. Qiskit Metal implements this method following the LOM paper. The exact cell boundaries, reductions, built-in transmission-line model, operator conventions, and state-labeling code are implementation choices \parencite{minev2021,metalLOM}.
+
+\begin{keyidea}
+\textbf{Model-scope checks for this notebook}
+\begin{enumerate}
+  \item Each of \texttt{coup1}, \texttt{coup2}, and \texttt{readout} is assigned a \texttt{TL\_RESONATOR} model. That choice makes each a dynamic oscillator with a specified frequency.
+  \item \texttt{evals\_count=10} requests only ten eigenstates of the 1250-dimensional composite Hamiltonian. For four subsystems, the overlap routine may need the ground state, 4 single-excitation states, and 10 distinct two-excitation states: 15 target states total. Ten eigenstates cannot cover all 15. Use a larger eigenstate count and check overlaps before relying on every $\chi$ entry.
+  \item The saved $\chi$ values should be treated as illustrative until cell 24 is rerun successfully with the current \texttt{composite\_sys} and enough eigenstates.
+\end{enumerate}
+\end{keyidea}
+
+\section*{References}
+\printbibliography[heading=none]
+
+\end{document}

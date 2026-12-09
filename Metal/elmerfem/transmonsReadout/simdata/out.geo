@@ -1,0 +1,3 @@
+Merge "out.msh";
+//+
+Show "*";

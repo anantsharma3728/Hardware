@@ -61,7 +61,7 @@ Solver 1
   Linear System Abort Not Converged = False
   Linear System Residual Output = 10
   Linear System Precondition Recompute = 1
-  Capacitance Bodies = 5
+  Capacitance Bodies = 4
 End
 
 ! postprocessing_gmsh
@@ -88,14 +88,14 @@ End
 
 ! vacuum_box
 Body 1
-  Target Bodies(1) = 21
+  Target Bodies(1) = 28
   Equation = 1 ! poisson
   Material = 1 ! vacuum
 End
 
 ! dielectric_(layer 3)
 Body 2
-  Target Bodies(1) = 19
+  Target Bodies(1) = 26
   Equation = 1 ! poisson
   Material = 2 ! silicon
 End
@@ -103,43 +103,37 @@ End
 
 ! Q1_readout_connector_pad
 Boundary Condition 1
-  Target Boundaries(2) = 2 12
+  Target Boundaries(4) = 2 6 12 18
   Capacitance Body = 1
 End
 
-! Q1_coupler1_connector_pad
+! LP2_launch_pad
 Boundary Condition 2
-  Target Boundaries(2) = 4 14
+  Target Boundaries(5) = 4 8 10 20 22
   Capacitance Body = 2
 End
 
-! Q1_coupler2_connector_pad
+! Q1_pad_top
 Boundary Condition 3
-  Target Boundaries(2) = 6 16
+  Target Boundaries(1) = 14
   Capacitance Body = 3
 End
 
-! Q1_pad_top
+! Q1_pad_bot
 Boundary Condition 4
-  Target Boundaries(1) = 8
+  Target Boundaries(1) = 16
   Capacitance Body = 4
 End
 
-! Q1_pad_bot
-Boundary Condition 5
-  Target Boundaries(1) = 10
-  Capacitance Body = 5
-End
-
 ! ground_plane
-Boundary Condition 6
-  Target Boundaries(1) = 18
+Boundary Condition 5
+  Target Boundaries(1) = 25
   Capacitance Body = 0
 End
 
 ! FarField
-Boundary Condition 7
-  Target Boundaries(1) = 22
+Boundary Condition 6
+  Target Boundaries(1) = 29
   Electric Infinity BC = True
 End
 
