@@ -1,0 +1,82 @@
+{
+  "ElapsedTime": {
+    "Counts": {
+      "Adaptation": 0,
+      "CoarseSolve": 354,
+      "Construction": 2,
+      "DiskIO": 3,
+      "Div.-FreeProjection": 19,
+      "EigenvalueSolve": 1,
+      "Estimation": 4,
+      "FarFields": 0,
+      "Gridfunction": 0,
+      "Initialization": 2,
+      "LinearSolve": 17,
+      "MeshPreprocessing": 1,
+      "OperatorConstruction": 1,
+      "PROMConstruction": 0,
+      "PROMSolve": 0,
+      "Paraview": 3,
+      "Postprocessing": 5,
+      "Preconditioner": 354,
+      "Rebalancing": 0,
+      "Setup": 1,
+      "Solve": 4,
+      "TimeStepping": 0,
+      "Total": 1,
+      "WavePorts": 0
+    },
+    "Durations": {
+      "Adaptation": 0.0,
+      "CoarseSolve": 12.797942952000001,
+      "Construction": 2.586063584,
+      "DiskIO": 0.25096641599999997,
+      "Div.-FreeProjection": 25.527571418,
+      "EigenvalueSolve": 1.1330620839999999,
+      "Estimation": 0.088115209,
+      "FarFields": 0.0,
+      "Gridfunction": 0.0,
+      "Initialization": 0.061894917,
+      "LinearSolve": 25.800969458,
+      "MeshPreprocessing": 1.407255792,
+      "OperatorConstruction": 2.7354676670000004,
+      "PROMConstruction": 0.0,
+      "PROMSolve": 0.0,
+      "Paraview": 6.020869334,
+      "Postprocessing": 0.8990308319999998,
+      "Preconditioner": 344.6541458789995,
+      "Rebalancing": 0.0,
+      "Setup": 7.212946583,
+      "Solve": 10.448220958,
+      "TimeStepping": 0.0,
+      "Total": 441.656031167,
+      "WavePorts": 0.0
+    }
+  },
+  "GitTag": "869ee5c",
+  "LinearSolver": {
+    "TotalIts": 354,
+    "TotalSolves": 17
+  },
+  "PeakMemoryMegabytes": {
+    "Average": 449.9869791666667,
+    "Max": 457.28125,
+    "Min": 441.578125,
+    "Total": 2699.921875
+  },
+  "PeakNodeMemoryMegabytes": {
+    "Average": 2699.921875,
+    "Max": 2699.921875,
+    "Min": 2699.921875,
+    "Total": 2699.921875
+  },
+  "Problem": {
+    "DegreesOfFreedom": 424212,
+    "MPISize": 6,
+    "MeshElements": 61591,
+    "MultigridDegreesOfFreedom": [
+      81993,
+      424212
+    ]
+  }
+}
