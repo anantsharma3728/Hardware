@@ -1,0 +1,82 @@
+{
+  "ElapsedTime": {
+    "Counts": {
+      "Adaptation": 0,
+      "CoarseSolve": 432,
+      "Construction": 2,
+      "DiskIO": 3,
+      "Div.-FreeProjection": 20,
+      "EigenvalueSolve": 1,
+      "Estimation": 6,
+      "FarFields": 0,
+      "Gridfunction": 0,
+      "Initialization": 2,
+      "LinearSolve": 18,
+      "MeshPreprocessing": 1,
+      "OperatorConstruction": 1,
+      "PROMConstruction": 0,
+      "PROMSolve": 0,
+      "Paraview": 4,
+      "Postprocessing": 5,
+      "Preconditioner": 432,
+      "Rebalancing": 0,
+      "Setup": 1,
+      "Solve": 6,
+      "TimeStepping": 0,
+      "Total": 1,
+      "WavePorts": 0
+    },
+    "Durations": {
+      "Adaptation": 0.0,
+      "CoarseSolve": 35.32418412000002,
+      "Construction": 6.945426749999999,
+      "DiskIO": 0.6352212899999999,
+      "Div.-FreeProjection": 55.21268279099999,
+      "EigenvalueSolve": 2.794232872,
+      "Estimation": 0.35562245700000006,
+      "FarFields": 0.0,
+      "Gridfunction": 0.0,
+      "Initialization": 0.109330334,
+      "LinearSolve": 68.43052947400004,
+      "MeshPreprocessing": 2.698077709,
+      "OperatorConstruction": 9.648365335000001,
+      "PROMConstruction": 0.0,
+      "PROMSolve": 0.0,
+      "Paraview": 21.047501123999997,
+      "Postprocessing": 2.0435053770000002,
+      "Preconditioner": 948.1888348660003,
+      "Rebalancing": 0.0,
+      "Setup": 13.264819375,
+      "Solve": 40.158016208999996,
+      "TimeStepping": 0.0,
+      "Total": 1206.90307125,
+      "WavePorts": 0.0
+    }
+  },
+  "GitTag": "869ee5c",
+  "LinearSolver": {
+    "TotalIts": 432,
+    "TotalSolves": 18
+  },
+  "PeakMemoryMegabytes": {
+    "Average": 671.4791666666666,
+    "Max": 687.03125,
+    "Min": 656.765625,
+    "Total": 4028.875
+  },
+  "PeakNodeMemoryMegabytes": {
+    "Average": 4028.875,
+    "Max": 4028.875,
+    "Min": 4028.875,
+    "Total": 4028.875
+  },
+  "Problem": {
+    "DegreesOfFreedom": 886966,
+    "MPISize": 6,
+    "MeshElements": 127633,
+    "MultigridDegreesOfFreedom": [
+      172227,
+      886966
+    ]
+  }
+}
