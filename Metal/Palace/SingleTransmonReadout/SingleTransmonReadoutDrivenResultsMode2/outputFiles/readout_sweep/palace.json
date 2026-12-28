@@ -1,0 +1,97 @@
+{
+  "ElapsedTime": {
+    "Counts": {
+      "Adaptation": 0,
+      "CoarseSolve": 1606,
+      "Construction": 2,
+      "DiskIO": 3,
+      "Div.-FreeProjection": 0,
+      "EigenvalueSolve": 0,
+      "Estimation": 82,
+      "FarFields": 0,
+      "Gridfunction": 0,
+      "Initialization": 2,
+      "LinearSolve": 41,
+      "MeshPreprocessing": 1,
+      "OperatorConstruction": 1,
+      "PROMConstruction": 0,
+      "PROMSolve": 0,
+      "Paraview": 0,
+      "Postprocessing": 84,
+      "Preconditioner": 1606,
+      "Rebalancing": 0,
+      "Setup": 41,
+      "Solve": 82,
+      "TimeStepping": 0,
+      "Total": 1,
+      "WavePorts": 0
+    },
+    "Durations": {
+      "Adaptation": 0.0,
+      "CoarseSolve": 1269.774549386001,
+      "Construction": 20.054690209,
+      "DiskIO": 1.281839334,
+      "Div.-FreeProjection": 0.0,
+      "EigenvalueSolve": 0.0,
+      "Estimation": 62.00787866500003,
+      "FarFields": 0.0,
+      "Gridfunction": 0.0,
+      "Initialization": 0.17876604199999999,
+      "LinearSolve": 1216.9111785429982,
+      "MeshPreprocessing": 6.551602625,
+      "OperatorConstruction": 7.378952163000001,
+      "PROMConstruction": 0.0,
+      "PROMSolve": 0.0,
+      "Paraview": 0.0,
+      "Postprocessing": 80.18771745700002,
+      "Preconditioner": 11026.463244945035,
+      "Rebalancing": 0.0,
+      "Setup": 2164.8076233330003,
+      "Solve": 2560.5644484649993,
+      "TimeStepping": 0.0,
+      "Total": 18416.203621583,
+      "WavePorts": 0.0
+    }
+  },
+  "Excitations": [
+    [
+      [
+        2,
+        {
+          "CurrentDipole": [],
+          "LumpedPort": [
+            2
+          ],
+          "SurfaceCurrent": [],
+          "WavePort": []
+        }
+      ]
+    ]
+  ],
+  "GitTag": "869ee5c",
+  "LinearSolver": {
+    "TotalIts": 1606,
+    "TotalSolves": 41
+  },
+  "PeakMemoryMegabytes": {
+    "Average": 1082.2578125,
+    "Max": 1103.734375,
+    "Min": 1054.46875,
+    "Total": 6493.546875
+  },
+  "PeakNodeMemoryMegabytes": {
+    "Average": 6493.546875,
+    "Max": 6493.546875,
+    "Min": 6493.546875,
+    "Total": 6493.546875
+  },
+  "Problem": {
+    "DegreesOfFreedom": 2073778,
+    "MPISize": 6,
+    "MeshElements": 296317,
+    "MultigridDegreesOfFreedom": [
+      404155,
+      2073778
+    ]
+  }
+}

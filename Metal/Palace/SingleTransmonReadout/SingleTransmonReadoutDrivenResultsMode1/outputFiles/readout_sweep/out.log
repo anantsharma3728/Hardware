@@ -1,0 +1,1066 @@
+>> /opt/homebrew/bin/mpirun -n 7 /Users/anants/repo/spack/opt/spack/darwin-m2/palace-0.16.0-avy4ogv6vrd6djkii5c4fgws74hfe7l4/bin/palace-arm64.bin SingleTransmonReadoutDrivenResultsMode1.json
+
+_____________     _______
+_____   __   \____ __   /____ ____________
+____   /_/  /  __ ` /  /  __ ` /  ___/  _ \
+___   _____/  /_/  /  /  /_/  /  /__/  ___/
+  /__/     \___,__/__/\___,__/\_____\_____/
+
+
+[38;2;255;255;000m--> Warning![0m
+Output folder is not empty; program will overwrite content! (outputFiles/readout_sweep)
+Git changeset ID: 869ee5c
+Running with 7 MPI processes
+Device configuration: cpu
+Memory configuration: host-std
+libCEED backend: /cpu/self/opt/blocked
+
+Added 7235 elements in 2 iterations of local bisection for under-resolved interior boundaries
+Added 11458 duplicate vertices for interior boundaries in the mesh
+Added 28522 duplicate boundary elements for interior boundaries in the mesh
+Added 2812 boundary elements for material interfaces to the mesh
+Finished partitioning mesh into 7 subdomains
+
+Characteristic length and time scales:
+ Lc = 1.056e-02 m, tc = 3.522e-02 ns
+
+Mesh curvature order: 1
+Mesh bounding box:
+ (Xmin, Ymin, Zmin) = (-5.280e-03, -1.080e-03, -5.000e-04) m
+ (Xmax, Ymax, Zmax) = (+5.280e-03, +2.280e-03, +5.000e-04) m
+
+Parallel Mesh Stats:
+
+                minimum     average     maximum       total
+ vertices          9185        9677       10233       67741
+ edges            56145       57736       59478      404155
+ faces            88960       90390       91778      632734
+ elements         41988       42331       42512      296317
+ neighbors            1           2           4
+
+            minimum     maximum
+ h      0.000363491   0.0188365
+ kappa            1     29.7096
+
+Estimated current per-rank memory usage is: Min. 27.9M, Max. 59.8M, Avg. 35.5M, Total 248.3M
+Estimated current per-node memory usage is: Min. 248.3M, Max. 248.3M, Avg. 248.3M, Total 248.3M
+
+Configuring Robin impedance BC for lumped ports at attributes:
+ 1: Ls = 1.000e-08 H/sq, n = (+0.0,+0.0,+1.0)
+ 2: Rs = 3.448e+01 Ω/sq, n = (+0.0,+0.0,+1.0)
+ 3: Rs = 3.448e+01 Ω/sq, n = (+0.0,+0.0,+1.0)
+ 4: Rs = 3.448e+01 Ω/sq, n = (+0.0,+0.0,+1.0)
+ 5: Rs = 3.448e+01 Ω/sq, n = (+0.0,+0.0,+1.0)
+
+Configuring lumped port circuit properties:
+ Index = 1: L = 1.500e-08 H
+ Index = 2: R = 5.000e+01 Ω
+ Index = 3: R = 5.000e+01 Ω
+
+Configuring lumped port excitation source term at attributes:
+ 2: Index = 2
+ 3: Index = 2
+
+Configuring Dirichlet PEC BC at attributes:
+ 6-9, 12-17
+
+Computing frequency response for:
+Excitation with index 2 has contributions from:
+ Lumped port  2
+
+Assembling system matrices, number of global unknowns:
+ H1 (p = 2): 471896, ND (p = 2): 2073778, RT (p = 2): 2787153
+ Operator assembly level: Partial
+ Mesh geometries:
+  Tetrahedron: P = 20, Q = 11 (quadrature order = 4)
+
+Assembling multigrid hierarchy:
+ Level 0 (p = 1): 404155 unknowns
+ Level 1 (p = 2): 2073778 unknowns
+ Level 0 (auxiliary) (p = 1): 67741 unknowns
+ Level 1 (auxiliary) (p = 2): 471896 unknowns
+
+It 1/21: ω/2π = 5.213e+00 GHz (total elapsed time = 3.60e+01 s)
+
+  Residual norms for FGMRES solve
+  0 (restart 0) KSP residual norm 4.028445e+00
+  1 (restart 0) KSP residual norm 3.974487e+00
+  2 (restart 0) KSP residual norm 3.820150e+00
+  3 (restart 0) KSP residual norm 2.906285e+00
+  4 (restart 0) KSP residual norm 1.426461e+00
+  5 (restart 0) KSP residual norm 7.410120e-01
+  6 (restart 0) KSP residual norm 3.765727e-01
+  7 (restart 0) KSP residual norm 1.968411e-01
+  8 (restart 0) KSP residual norm 1.139172e-01
+  9 (restart 0) KSP residual norm 8.844846e-02
+ 10 (restart 0) KSP residual norm 6.068901e-02
+ 11 (restart 0) KSP residual norm 3.651492e-02
+ 12 (restart 0) KSP residual norm 2.353812e-02
+ 13 (restart 0) KSP residual norm 1.777227e-02
+ 14 (restart 0) KSP residual norm 1.259015e-02
+ 15 (restart 0) KSP residual norm 8.834256e-03
+ 16 (restart 0) KSP residual norm 7.172186e-03
+ 17 (restart 0) KSP residual norm 6.777977e-03
+ 18 (restart 0) KSP residual norm 6.776286e-03
+ 19 (restart 0) KSP residual norm 6.554108e-03
+ 20 (restart 0) KSP residual norm 6.168350e-03
+ 21 (restart 0) KSP residual norm 5.281981e-03
+ 22 (restart 0) KSP residual norm 3.964293e-03
+ 23 (restart 0) KSP residual norm 2.781490e-03
+ 24 (restart 0) KSP residual norm 1.924485e-03
+ 25 (restart 0) KSP residual norm 1.349497e-03
+ 26 (restart 0) KSP residual norm 9.029657e-04
+ 27 (restart 0) KSP residual norm 5.630836e-04
+ 28 (restart 0) KSP residual norm 3.233848e-04
+ 29 (restart 0) KSP residual norm 1.729756e-04
+ 30 (restart 0) KSP residual norm 9.165958e-05
+ 31 (restart 0) KSP residual norm 5.130815e-05
+ 32 (restart 0) KSP residual norm 3.005765e-05
+ 33 (restart 0) KSP residual norm 1.767563e-05
+ 34 (restart 0) KSP residual norm 1.028091e-05
+ 35 (restart 0) KSP residual norm 5.970689e-06
+ 36 (restart 0) KSP residual norm 3.492757e-06
+ 37 (restart 0) KSP residual norm 2.018515e-06
+ 38 (restart 0) KSP residual norm 1.114314e-06
+ 39 (restart 0) KSP residual norm 5.992717e-07
+ 40 (restart 0) KSP residual norm 3.310581e-07
+ 41 (restart 0) KSP residual norm 1.868186e-07
+ 42 (restart 0) KSP residual norm 1.059294e-07
+ 43 (restart 0) KSP residual norm 6.097625e-08
+ 44 (restart 0) KSP residual norm 3.566048e-08
+FGMRES solver converged in 44 iterations (avg. reduction factor: 6.561e-01)
+ Sol. ||E|| = 6.968336e+01 (||RHS|| = 4.028445e+00)
+ Field energy E (3.480e-11 J) + H (3.899e-11 J) = 7.379e-11 J
+ S[1][2] = +0.000e+00+0.000e+00i, |S[1][2]| = -inf, arg(S[1][2]) = +0.000e+00
+ S[2][2] = -1.328e-01+1.435e-01i, |S[2][2]| = -1.417e+01, arg(S[2][2]) = +1.328e+02
+ S[3][2] = -7.153e-01-6.709e-01i, |S[3][2]| = -1.694e-01, arg(S[3][2]) = -1.368e+02
+ Updating solution error estimates
+
+It 2/21: ω/2π = 5.214e+00 GHz (total elapsed time = 3.97e+02 s)
+
+  Residual norms for FGMRES solve
+  0 (restart 0) KSP residual norm 5.513361e-04
+  1 (restart 0) KSP residual norm 5.500675e-04
+  2 (restart 0) KSP residual norm 5.451321e-04
+  3 (restart 0) KSP residual norm 5.354711e-04
+  4 (restart 0) KSP residual norm 5.079421e-04
+  5 (restart 0) KSP residual norm 4.179358e-04
+  6 (restart 0) KSP residual norm 3.457603e-04
+  7 (restart 0) KSP residual norm 3.301835e-04
+  8 (restart 0) KSP residual norm 3.295808e-04
+  9 (restart 0) KSP residual norm 3.240220e-04
+ 10 (restart 0) KSP residual norm 3.170408e-04
+ 11 (restart 0) KSP residual norm 2.891375e-04
+ 12 (restart 0) KSP residual norm 2.207170e-04
+ 13 (restart 0) KSP residual norm 1.482279e-04
+ 14 (restart 0) KSP residual norm 1.084835e-04
+ 15 (restart 0) KSP residual norm 7.160174e-05
+ 16 (restart 0) KSP residual norm 4.227650e-05
+ 17 (restart 0) KSP residual norm 2.449936e-05
+ 18 (restart 0) KSP residual norm 1.398124e-05
+ 19 (restart 0) KSP residual norm 8.060190e-06
+ 20 (restart 0) KSP residual norm 5.413025e-06
+ 21 (restart 0) KSP residual norm 3.945292e-06
+ 22 (restart 0) KSP residual norm 2.572603e-06
+ 23 (restart 0) KSP residual norm 1.665199e-06
+ 24 (restart 0) KSP residual norm 1.089166e-06
+ 25 (restart 0) KSP residual norm 7.315860e-07
+ 26 (restart 0) KSP residual norm 5.004982e-07
+ 27 (restart 0) KSP residual norm 3.282958e-07
+ 28 (restart 0) KSP residual norm 1.991051e-07
+ 29 (restart 0) KSP residual norm 1.110618e-07
+ 30 (restart 0) KSP residual norm 5.921574e-08
+ 31 (restart 0) KSP residual norm 3.263038e-08
+FGMRES solver converged in 31 iterations (avg. reduction factor: 5.483e-01)
+ Sol. ||E|| = 6.972384e+01 (||RHS|| = 4.029218e+00)
+ Field energy E (3.485e-11 J) + H (3.899e-11 J) = 7.384e-11 J
+ S[1][2] = +0.000e+00+0.000e+00i, |S[1][2]| = -inf, arg(S[1][2]) = +0.000e+00
+ S[2][2] = -1.327e-01+1.435e-01i, |S[2][2]| = -1.418e+01, arg(S[2][2]) = +1.328e+02
+ S[3][2] = -7.156e-01-6.706e-01i, |S[3][2]| = -1.693e-01, arg(S[3][2]) = -1.369e+02
+ Updating solution error estimates
+
+It 3/21: ω/2π = 5.215e+00 GHz (total elapsed time = 7.28e+02 s)
+
+  Residual norms for FGMRES solve
+  0 (restart 0) KSP residual norm 5.513050e-04
+  1 (restart 0) KSP residual norm 5.500378e-04
+  2 (restart 0) KSP residual norm 5.451145e-04
+  3 (restart 0) KSP residual norm 5.355229e-04
+  4 (restart 0) KSP residual norm 5.084541e-04
+  5 (restart 0) KSP residual norm 4.232375e-04
+  6 (restart 0) KSP residual norm 3.601865e-04
+  7 (restart 0) KSP residual norm 3.475000e-04
+  8 (restart 0) KSP residual norm 3.469626e-04
+  9 (restart 0) KSP residual norm 3.416242e-04
+ 10 (restart 0) KSP residual norm 3.350739e-04
+ 11 (restart 0) KSP residual norm 3.080899e-04
+ 12 (restart 0) KSP residual norm 2.396128e-04
+ 13 (restart 0) KSP residual norm 1.638856e-04
+ 14 (restart 0) KSP residual norm 1.208102e-04
+ 15 (restart 0) KSP residual norm 8.003011e-05
+ 16 (restart 0) KSP residual norm 4.732345e-05
+ 17 (restart 0) KSP residual norm 2.743217e-05
+ 18 (restart 0) KSP residual norm 1.565833e-05
+ 19 (restart 0) KSP residual norm 9.029339e-06
+ 20 (restart 0) KSP residual norm 6.064081e-06
+ 21 (restart 0) KSP residual norm 4.416958e-06
+ 22 (restart 0) KSP residual norm 2.877976e-06
+ 23 (restart 0) KSP residual norm 1.862360e-06
+ 24 (restart 0) KSP residual norm 1.218491e-06
+ 25 (restart 0) KSP residual norm 8.190133e-07
+ 26 (restart 0) KSP residual norm 5.606649e-07
+ 27 (restart 0) KSP residual norm 3.680256e-07
+ 28 (restart 0) KSP residual norm 2.234196e-07
+ 29 (restart 0) KSP residual norm 1.247422e-07
+ 30 (restart 0) KSP residual norm 6.652148e-08
+ 31 (restart 0) KSP residual norm 3.661779e-08
+FGMRES solver converged in 31 iterations (avg. reduction factor: 5.503e-01)
+ Sol. ||E|| = 6.977971e+01 (||RHS|| = 4.029991e+00)
+ Field energy E (3.492e-11 J) + H (3.899e-11 J) = 7.391e-11 J
+ S[1][2] = +0.000e+00+0.000e+00i, |S[1][2]| = -inf, arg(S[1][2]) = +0.000e+00
+ S[2][2] = -1.326e-01+1.435e-01i, |S[2][2]| = -1.418e+01, arg(S[2][2]) = +1.327e+02
+ S[3][2] = -7.159e-01-6.703e-01i, |S[3][2]| = -1.691e-01, arg(S[3][2]) = -1.369e+02
+ Updating solution error estimates
+
+It 4/21: ω/2π = 5.216e+00 GHz (total elapsed time = 1.06e+03 s)
+
+  Residual norms for FGMRES solve
+  0 (restart 0) KSP residual norm 5.512749e-04
+  1 (restart 0) KSP residual norm 5.500093e-04
+  2 (restart 0) KSP residual norm 5.451015e-04
+  3 (restart 0) KSP residual norm 5.356034e-04
+  4 (restart 0) KSP residual norm 5.091223e-04
+  5 (restart 0) KSP residual norm 4.299131e-04
+  6 (restart 0) KSP residual norm 3.769543e-04
+  7 (restart 0) KSP residual norm 3.671145e-04
+  8 (restart 0) KSP residual norm 3.666096e-04
+  9 (restart 0) KSP residual norm 3.615758e-04
+ 10 (restart 0) KSP residual norm 3.555658e-04
+ 11 (restart 0) KSP residual norm 3.298636e-04
+ 12 (restart 0) KSP residual norm 2.621210e-04
+ 13 (restart 0) KSP residual norm 1.833378e-04
+ 14 (restart 0) KSP residual norm 1.364153e-04
+ 15 (restart 0) KSP residual norm 9.084886e-05
+ 16 (restart 0) KSP residual norm 5.384862e-05
+ 17 (restart 0) KSP residual norm 3.123093e-05
+ 18 (restart 0) KSP residual norm 1.783117e-05
+ 19 (restart 0) KSP residual norm 1.028557e-05
+ 20 (restart 0) KSP residual norm 6.907741e-06
+ 21 (restart 0) KSP residual norm 5.028836e-06
+ 22 (restart 0) KSP residual norm 3.274740e-06
+ 23 (restart 0) KSP residual norm 2.118629e-06
+ 24 (restart 0) KSP residual norm 1.386537e-06
+ 25 (restart 0) KSP residual norm 9.325116e-07
+ 26 (restart 0) KSP residual norm 6.387409e-07
+ 27 (restart 0) KSP residual norm 4.196365e-07
+ 28 (restart 0) KSP residual norm 2.550225e-07
+ 29 (restart 0) KSP residual norm 1.425315e-07
+ 30 (restart 0) KSP residual norm 7.603149e-08
+ 31 (restart 0) KSP residual norm 4.181341e-08
+ 32 (restart 0) KSP residual norm 2.431848e-08
+FGMRES solver converged in 32 iterations (avg. reduction factor: 5.535e-01)
+ Sol. ||E|| = 6.986032e+01 (||RHS|| = 4.030764e+00)
+ Field energy E (3.501e-11 J) + H (3.899e-11 J) = 7.400e-11 J
+ S[1][2] = +0.000e+00+0.000e+00i, |S[1][2]| = -inf, arg(S[1][2]) = +0.000e+00
+ S[2][2] = -1.324e-01+1.435e-01i, |S[2][2]| = -1.419e+01, arg(S[2][2]) = +1.327e+02
+ S[3][2] = -7.162e-01-6.700e-01i, |S[3][2]| = -1.690e-01, arg(S[3][2]) = -1.369e+02
+ Updating solution error estimates
+
+It 5/21: ω/2π = 5.217e+00 GHz (total elapsed time = 1.43e+03 s)
+
+  Residual norms for FGMRES solve
+  0 (restart 0) KSP residual norm 5.512467e-04
+  1 (restart 0) KSP residual norm 5.499828e-04
+  2 (restart 0) KSP residual norm 5.450961e-04
+  3 (restart 0) KSP residual norm 5.357302e-04
+  4 (restart 0) KSP residual norm 5.100318e-04
+  5 (restart 0) KSP residual norm 4.384061e-04
+  6 (restart 0) KSP residual norm 3.963642e-04
+  7 (restart 0) KSP residual norm 3.892239e-04
+  8 (restart 0) KSP residual norm 3.887167e-04
+  9 (restart 0) KSP residual norm 3.841064e-04
+ 10 (restart 0) KSP residual norm 3.787825e-04
+ 11 (restart 0) KSP residual norm 3.548841e-04
+ 12 (restart 0) KSP residual norm 2.891756e-04
+ 13 (restart 0) KSP residual norm 2.080271e-04
+ 14 (restart 0) KSP residual norm 1.567400e-04
+ 15 (restart 0) KSP residual norm 1.052168e-04
+ 16 (restart 0) KSP residual norm 6.260403e-05
+ 17 (restart 0) KSP residual norm 3.634211e-05
+ 18 (restart 0) KSP residual norm 2.075625e-05
+ 19 (restart 0) KSP residual norm 1.197799e-05
+ 20 (restart 0) KSP residual norm 8.044058e-06
+ 21 (restart 0) KSP residual norm 5.854289e-06
+ 22 (restart 0) KSP residual norm 3.811257e-06
+ 23 (restart 0) KSP residual norm 2.465499e-06
+ 24 (restart 0) KSP residual norm 1.613943e-06
+ 25 (restart 0) KSP residual norm 1.085869e-06
+ 26 (restart 0) KSP residual norm 7.441418e-07
+ 27 (restart 0) KSP residual norm 4.894025e-07
+ 28 (restart 0) KSP residual norm 2.977592e-07
+ 29 (restart 0) KSP residual norm 1.665881e-07
+ 30 (restart 0) KSP residual norm 8.889992e-08
+ 31 (restart 0) KSP residual norm 4.884708e-08
+ 32 (restart 0) KSP residual norm 2.835585e-08
+FGMRES solver converged in 32 iterations (avg. reduction factor: 5.562e-01)
+ Sol. ||E|| = 6.998339e+01 (||RHS|| = 4.031536e+00)
+ Field energy E (3.516e-11 J) + H (3.899e-11 J) = 7.415e-11 J
+ S[1][2] = +0.000e+00+0.000e+00i, |S[1][2]| = -inf, arg(S[1][2]) = +0.000e+00
+ S[2][2] = -1.323e-01+1.435e-01i, |S[2][2]| = -1.419e+01, arg(S[2][2]) = +1.327e+02
+ S[3][2] = -7.166e-01-6.696e-01i, |S[3][2]| = -1.688e-01, arg(S[3][2]) = -1.369e+02
+ Updating solution error estimates
+
+It 6/21: ω/2π = 5.218e+00 GHz (total elapsed time = 1.80e+03 s)
+
+  Residual norms for FGMRES solve
+  0 (restart 0) KSP residual norm 5.512217e-04
+  1 (restart 0) KSP residual norm 5.499596e-04
+  2 (restart 0) KSP residual norm 5.451042e-04
+  3 (restart 0) KSP residual norm 5.359352e-04
+  4 (restart 0) KSP residual norm 5.113298e-04
+  5 (restart 0) KSP residual norm 4.492840e-04
+  6 (restart 0) KSP residual norm 4.186151e-04
+  7 (restart 0) KSP residual norm 4.138960e-04
+  8 (restart 0) KSP residual norm 4.133573e-04
+  9 (restart 0) KSP residual norm 4.093272e-04
+ 10 (restart 0) KSP residual norm 4.048695e-04
+ 11 (restart 0) KSP residual norm 3.834947e-04
+ 12 (restart 0) KSP residual norm 3.218863e-04
+ 13 (restart 0) KSP residual norm 2.401010e-04
+ 14 (restart 0) KSP residual norm 1.841398e-04
+ 15 (restart 0) KSP residual norm 1.251547e-04
+ 16 (restart 0) KSP residual norm 7.494577e-05
+ 17 (restart 0) KSP residual norm 4.357931e-05
+ 18 (restart 0) KSP residual norm 2.490280e-05
+ 19 (restart 0) KSP residual norm 1.438051e-05
+ 20 (restart 0) KSP residual norm 9.657178e-06
+ 21 (restart 0) KSP residual norm 7.028924e-06
+ 22 (restart 0) KSP residual norm 4.577599e-06
+ 23 (restart 0) KSP residual norm 2.961999e-06
+ 24 (restart 0) KSP residual norm 1.939777e-06
+ 25 (restart 0) KSP residual norm 1.305667e-06
+ 26 (restart 0) KSP residual norm 8.951070e-07
+ 27 (restart 0) KSP residual norm 5.892082e-07
+ 28 (restart 0) KSP residual norm 3.587953e-07
+ 29 (restart 0) KSP residual norm 2.009052e-07
+ 30 (restart 0) KSP residual norm 1.072584e-07
+ 31 (restart 0) KSP residual norm 5.888176e-08
+ 32 (restart 0) KSP residual norm 3.410414e-08
+FGMRES solver converged in 32 iterations (avg. reduction factor: 5.594e-01)
+ Sol. ||E|| = 7.018587e+01 (||RHS|| = 4.032309e+00)
+ Field energy E (3.540e-11 J) + H (3.899e-11 J) = 7.439e-11 J
+ S[1][2] = +0.000e+00+0.000e+00i, |S[1][2]| = -inf, arg(S[1][2]) = +0.000e+00
+ S[2][2] = -1.322e-01+1.435e-01i, |S[2][2]| = -1.419e+01, arg(S[2][2]) = +1.327e+02
+ S[3][2] = -7.169e-01-6.693e-01i, |S[3][2]| = -1.686e-01, arg(S[3][2]) = -1.370e+02
+ Updating solution error estimates
+
+It 7/21: ω/2π = 5.219e+00 GHz (total elapsed time = 2.19e+03 s)
+
+  Residual norms for FGMRES solve
+  0 (restart 0) KSP residual norm 5.512028e-04
+  1 (restart 0) KSP residual norm 5.499429e-04
+  2 (restart 0) KSP residual norm 5.451382e-04
+  3 (restart 0) KSP residual norm 5.362821e-04
+  4 (restart 0) KSP residual norm 5.132823e-04
+  5 (restart 0) KSP residual norm 4.631901e-04
+  6 (restart 0) KSP residual norm 4.436199e-04
+  7 (restart 0) KSP residual norm 4.408951e-04
+  8 (restart 0) KSP residual norm 4.403136e-04
+  9 (restart 0) KSP residual norm 4.370480e-04
+ 10 (restart 0) KSP residual norm 4.336504e-04
+ 11 (restart 0) KSP residual norm 4.157227e-04
+ 12 (restart 0) KSP residual norm 3.613371e-04
+ 13 (restart 0) KSP residual norm 2.826908e-04
+ 14 (restart 0) KSP residual norm 2.226072e-04
+ 15 (restart 0) KSP residual norm 1.544702e-04
+ 16 (restart 0) KSP residual norm 9.357451e-05
+ 17 (restart 0) KSP residual norm 5.459189e-05
+ 18 (restart 0) KSP residual norm 3.122691e-05
+ 19 (restart 0) KSP residual norm 1.805220e-05
+ 20 (restart 0) KSP residual norm 1.212206e-05
+ 21 (restart 0) KSP residual norm 8.829203e-06
+ 22 (restart 0) KSP residual norm 5.757552e-06
+ 23 (restart 0) KSP residual norm 3.728269e-06
+ 24 (restart 0) KSP residual norm 2.443010e-06
+ 25 (restart 0) KSP residual norm 1.644854e-06
+ 26 (restart 0) KSP residual norm 1.127778e-06
+ 27 (restart 0) KSP residual norm 7.429940e-07
+ 28 (restart 0) KSP residual norm 4.527255e-07
+ 29 (restart 0) KSP residual norm 2.536528e-07
+ 30 (restart 0) KSP residual norm 1.354834e-07
+ 31 (restart 0) KSP residual norm 7.431239e-08
+ 32 (restart 0) KSP residual norm 4.292297e-08
+ 33 (restart 0) KSP residual norm 2.527095e-08
+FGMRES solver converged in 33 iterations (avg. reduction factor: 5.642e-01)
+ Sol. ||E|| = 7.055560e+01 (||RHS|| = 4.033082e+00)
+ Field energy E (3.584e-11 J) + H (3.899e-11 J) = 7.483e-11 J
+ S[1][2] = +0.000e+00+0.000e+00i, |S[1][2]| = -inf, arg(S[1][2]) = +0.000e+00
+ S[2][2] = -1.321e-01+1.435e-01i, |S[2][2]| = -1.420e+01, arg(S[2][2]) = +1.326e+02
+ S[3][2] = -7.172e-01-6.690e-01i, |S[3][2]| = -1.685e-01, arg(S[3][2]) = -1.370e+02
+ Updating solution error estimates
+
+It 8/21: ω/2π = 5.220e+00 GHz (total elapsed time = 2.55e+03 s)
+
+  Residual norms for FGMRES solve
+  0 (restart 0) KSP residual norm 5.511972e-04
+  1 (restart 0) KSP residual norm 5.499404e-04
+  2 (restart 0) KSP residual norm 5.452271e-04
+  3 (restart 0) KSP residual norm 5.369084e-04
+  4 (restart 0) KSP residual norm 5.163898e-04
+  5 (restart 0) KSP residual norm 4.806470e-04
+  6 (restart 0) KSP residual norm 4.707272e-04
+  7 (restart 0) KSP residual norm 4.694402e-04
+  8 (restart 0) KSP residual norm 4.688378e-04
+  9 (restart 0) KSP residual norm 4.665074e-04
+ 10 (restart 0) KSP residual norm 4.643146e-04
+ 11 (restart 0) KSP residual norm 4.508490e-04
+ 12 (restart 0) KSP residual norm 4.079157e-04
+ 13 (restart 0) KSP residual norm 3.398213e-04
+ 14 (restart 0) KSP residual norm 2.789343e-04
+ 15 (restart 0) KSP residual norm 2.009996e-04
+ 16 (restart 0) KSP residual norm 1.246441e-04
+ 17 (restart 0) KSP residual norm 7.326935e-05
+ 18 (restart 0) KSP residual norm 4.200968e-05
+ 19 (restart 0) KSP residual norm 2.433540e-05
+ 20 (restart 0) KSP residual norm 1.633904e-05
+ 21 (restart 0) KSP residual norm 1.192176e-05
+ 22 (restart 0) KSP residual norm 7.797228e-06
+ 23 (restart 0) KSP residual norm 5.056902e-06
+ 24 (restart 0) KSP residual norm 3.316353e-06
+ 25 (restart 0) KSP residual norm 2.232802e-06
+ 26 (restart 0) KSP residual norm 1.530337e-06
+ 27 (restart 0) KSP residual norm 1.008929e-06
+ 28 (restart 0) KSP residual norm 6.148584e-07
+ 29 (restart 0) KSP residual norm 3.445369e-07
+ 30 (restart 0) KSP residual norm 1.841299e-07
+ 31 (restart 0) KSP residual norm 1.009151e-07
+ 32 (restart 0) KSP residual norm 5.808389e-08
+ 33 (restart 0) KSP residual norm 3.405914e-08
+FGMRES solver converged in 33 iterations (avg. reduction factor: 5.693e-01)
+ Sol. ||E|| = 7.134580e+01 (||RHS|| = 4.033854e+00)
+ Field energy E (3.678e-11 J) + H (3.899e-11 J) = 7.577e-11 J
+ S[1][2] = +0.000e+00+0.000e+00i, |S[1][2]| = -inf, arg(S[1][2]) = +0.000e+00
+ S[2][2] = -1.319e-01+1.435e-01i, |S[2][2]| = -1.420e+01, arg(S[2][2]) = +1.326e+02
+ S[3][2] = -7.176e-01-6.687e-01i, |S[3][2]| = -1.683e-01, arg(S[3][2]) = -1.370e+02
+ Updating solution error estimates
+
+It 9/21: ω/2π = 5.221e+00 GHz (total elapsed time = 2.93e+03 s)
+
+  Residual norms for FGMRES solve
+  0 (restart 0) KSP residual norm 5.512260e-04
+  1 (restart 0) KSP residual norm 5.499746e-04
+  2 (restart 0) KSP residual norm 5.454533e-04
+  3 (restart 0) KSP residual norm 5.381424e-04
+  4 (restart 0) KSP residual norm 5.215902e-04
+  5 (restart 0) KSP residual norm 5.014893e-04
+  6 (restart 0) KSP residual norm 4.983121e-04
+  7 (restart 0) KSP residual norm 4.978601e-04
+  8 (restart 0) KSP residual norm 4.972995e-04
+  9 (restart 0) KSP residual norm 4.959633e-04
+ 10 (restart 0) KSP residual norm 4.949356e-04
+ 11 (restart 0) KSP residual norm 4.866664e-04
+ 12 (restart 0) KSP residual norm 4.595312e-04
+ 13 (restart 0) KSP residual norm 4.138470e-04
+ 14 (restart 0) KSP residual norm 3.628396e-04
+ 15 (restart 0) KSP residual norm 2.818835e-04
+ 16 (restart 0) KSP residual norm 1.850509e-04
+ 17 (restart 0) KSP residual norm 1.112081e-04
+ 18 (restart 0) KSP residual norm 6.425410e-05
+ 19 (restart 0) KSP residual norm 3.740707e-05
+ 20 (restart 0) KSP residual norm 2.511326e-05
+ 21 (restart 0) KSP residual norm 1.839599e-05
+ 22 (restart 0) KSP residual norm 1.210800e-05
+ 23 (restart 0) KSP residual norm 7.877348e-06
+ 24 (restart 0) KSP residual norm 5.172007e-06
+ 25 (restart 0) KSP residual norm 3.478790e-06
+ 26 (restart 0) KSP residual norm 2.380413e-06
+ 27 (restart 0) KSP residual norm 1.569939e-06
+ 28 (restart 0) KSP residual norm 9.559391e-07
+ 29 (restart 0) KSP residual norm 5.351677e-07
+ 30 (restart 0) KSP residual norm 2.861842e-07
+ 31 (restart 0) KSP residual norm 1.567243e-07
+ 32 (restart 0) KSP residual norm 8.976246e-08
+ 33 (restart 0) KSP residual norm 5.229213e-08
+ 34 (restart 0) KSP residual norm 3.045957e-08
+FGMRES solver converged in 34 iterations (avg. reduction factor: 5.769e-01)
+ Sol. ||E|| = 7.355336e+01 (||RHS|| = 4.034627e+00)
+ Field energy E (3.948e-11 J) + H (3.900e-11 J) = 7.848e-11 J
+ S[1][2] = +0.000e+00+0.000e+00i, |S[1][2]| = -inf, arg(S[1][2]) = +0.000e+00
+ S[2][2] = -1.317e-01+1.435e-01i, |S[2][2]| = -1.421e+01, arg(S[2][2]) = +1.326e+02
+ S[3][2] = -7.179e-01-6.683e-01i, |S[3][2]| = -1.681e-01, arg(S[3][2]) = -1.370e+02
+ Updating solution error estimates
+
+It 10/21: ω/2π = 5.222e+00 GHz (total elapsed time = 3.31e+03 s)
+
+  Residual norms for FGMRES solve
+  0 (restart 0) KSP residual norm 5.513764e-04
+  1 (restart 0) KSP residual norm 5.501387e-04
+  2 (restart 0) KSP residual norm 5.461138e-04
+  3 (restart 0) KSP residual norm 5.408317e-04
+  4 (restart 0) KSP residual norm 5.303703e-04
+  5 (restart 0) KSP residual norm 5.237650e-04
+  6 (restart 0) KSP residual norm 5.234576e-04
+  7 (restart 0) KSP residual norm 5.233407e-04
+  8 (restart 0) KSP residual norm 5.229002e-04
+  9 (restart 0) KSP residual norm 5.223456e-04
+ 10 (restart 0) KSP residual norm 5.220526e-04
+ 11 (restart 0) KSP residual norm 5.186865e-04
+ 12 (restart 0) KSP residual norm 5.083984e-04
+ 13 (restart 0) KSP residual norm 4.939288e-04
+ 14 (restart 0) KSP residual norm 4.726264e-04
+ 15 (restart 0) KSP residual norm 4.240639e-04
+ 16 (restart 0) KSP residual norm 3.301757e-04
+ 17 (restart 0) KSP residual norm 2.196551e-04
+ 18 (restart 0) KSP residual norm 1.327276e-04
+ 19 (restart 0) KSP residual norm 7.896966e-05
+ 20 (restart 0) KSP residual norm 5.312827e-05
+ 21 (restart 0) KSP residual norm 3.928270e-05
+ 22 (restart 0) KSP residual norm 2.623943e-05
+ 23 (restart 0) KSP residual norm 1.718402e-05
+ 24 (restart 0) KSP residual norm 1.129750e-05
+ 25 (restart 0) KSP residual norm 7.570747e-06
+ 26 (restart 0) KSP residual norm 5.153703e-06
+ 27 (restart 0) KSP residual norm 3.395941e-06
+ 28 (restart 0) KSP residual norm 2.061411e-06
+ 29 (restart 0) KSP residual norm 1.150333e-06
+ 30 (restart 0) KSP residual norm 6.156942e-07
+ 31 (restart 0) KSP residual norm 3.369397e-07
+ 32 (restart 0) KSP residual norm 1.915375e-07
+ 33 (restart 0) KSP residual norm 1.102441e-07
+ 34 (restart 0) KSP residual norm 6.341730e-08
+ 35 (restart 0) KSP residual norm 3.676541e-08
+FGMRES solver converged in 35 iterations (avg. reduction factor: 5.892e-01)
+ Sol. ||E|| = 8.447529e+01 (||RHS|| = 4.035400e+00)
+ Field energy E (5.405e-11 J) + H (3.908e-11 J) = 9.312e-11 J
+ S[1][2] = +0.000e+00+0.000e+00i, |S[1][2]| = -inf, arg(S[1][2]) = +0.000e+00
+ S[2][2] = -1.315e-01+1.434e-01i, |S[2][2]| = -1.422e+01, arg(S[2][2]) = +1.325e+02
+ S[3][2] = -7.183e-01-6.679e-01i, |S[3][2]| = -1.677e-01, arg(S[3][2]) = -1.371e+02
+ Updating solution error estimates
+
+It 11/21: ω/2π = 5.223e+00 GHz (total elapsed time = 3.69e+03 s)
+
+  Residual norms for FGMRES solve
+  0 (restart 0) KSP residual norm 5.523672e-04
+  1 (restart 0) KSP residual norm 5.511986e-04
+  2 (restart 0) KSP residual norm 5.488218e-04
+  3 (restart 0) KSP residual norm 5.470286e-04
+  4 (restart 0) KSP residual norm 5.434425e-04
+  5 (restart 0) KSP residual norm 5.430986e-04
+  6 (restart 0) KSP residual norm 5.426719e-04
+  7 (restart 0) KSP residual norm 5.426111e-04
+  8 (restart 0) KSP residual norm 5.423208e-04
+  9 (restart 0) KSP residual norm 5.419960e-04
+ 10 (restart 0) KSP residual norm 5.414823e-04
+ 11 (restart 0) KSP residual norm 5.409606e-04
+ 12 (restart 0) KSP residual norm 5.404154e-04
+ 13 (restart 0) KSP residual norm 5.402641e-04
+ 14 (restart 0) KSP residual norm 5.401837e-04
+ 15 (restart 0) KSP residual norm 5.401065e-04
+ 16 (restart 0) KSP residual norm 5.400435e-04
+ 17 (restart 0) KSP residual norm 5.392574e-04
+ 18 (restart 0) KSP residual norm 5.391607e-04
+ 19 (restart 0) KSP residual norm 5.390022e-04
+ 20 (restart 0) KSP residual norm 5.384038e-04
+ 21 (restart 0) KSP residual norm 5.370757e-04
+ 22 (restart 0) KSP residual norm 5.343452e-04
+ 23 (restart 0) KSP residual norm 5.285048e-04
+ 24 (restart 0) KSP residual norm 5.218013e-04
+ 25 (restart 0) KSP residual norm 5.063261e-04
+ 26 (restart 0) KSP residual norm 4.671523e-04
+ 27 (restart 0) KSP residual norm 3.981942e-04
+ 28 (restart 0) KSP residual norm 2.987972e-04
+ 29 (restart 0) KSP residual norm 1.885311e-04
+ 30 (restart 0) KSP residual norm 1.063286e-04
+ 31 (restart 0) KSP residual norm 5.896551e-05
+ 32 (restart 0) KSP residual norm 3.316026e-05
+ 33 (restart 0) KSP residual norm 1.860011e-05
+ 34 (restart 0) KSP residual norm 1.039895e-05
+ 35 (restart 0) KSP residual norm 5.920287e-06
+ 36 (restart 0) KSP residual norm 3.463974e-06
+ 37 (restart 0) KSP residual norm 2.046175e-06
+ 38 (restart 0) KSP residual norm 1.191792e-06
+ 39 (restart 0) KSP residual norm 6.690152e-07
+ 40 (restart 0) KSP residual norm 3.716115e-07
+ 41 (restart 0) KSP residual norm 2.057017e-07
+ 42 (restart 0) KSP residual norm 1.125447e-07
+ 43 (restart 0) KSP residual norm 6.201604e-08
+ 44 (restart 0) KSP residual norm 3.512710e-08
+FGMRES solver converged in 44 iterations (avg. reduction factor: 6.559e-01)
+ Sol. ||E|| = 6.941472e+03 (||RHS|| = 4.036173e+00)
+ Field energy E (4.067e-07 J) + H (3.145e-09 J) = 4.098e-07 J
+ S[1][2] = +0.000e+00+0.000e+00i, |S[1][2]| = -inf, arg(S[1][2]) = +0.000e+00
+ S[2][2] = -1.452e-01+1.109e-01i, |S[2][2]| = -1.477e+01, arg(S[2][2]) = +1.426e+02
+ S[3][2] = -6.985e-01-6.407e-01i, |S[3][2]| = -4.651e-01, arg(S[3][2]) = -1.375e+02
+ Updating solution error estimates
+
+It 12/21: ω/2π = 5.224e+00 GHz (total elapsed time = 4.14e+03 s)
+
+  Residual norms for FGMRES solve
+  0 (restart 0) KSP residual norm 5.752203e-03
+  1 (restart 0) KSP residual norm 5.751585e-03
+  2 (restart 0) KSP residual norm 5.750599e-03
+  3 (restart 0) KSP residual norm 5.750044e-03
+  4 (restart 0) KSP residual norm 5.750028e-03
+  5 (restart 0) KSP residual norm 5.749956e-03
+  6 (restart 0) KSP residual norm 5.749915e-03
+  7 (restart 0) KSP residual norm 5.749883e-03
+  8 (restart 0) KSP residual norm 5.749773e-03
+  9 (restart 0) KSP residual norm 5.749240e-03
+ 10 (restart 0) KSP residual norm 5.747697e-03
+ 11 (restart 0) KSP residual norm 5.744529e-03
+ 12 (restart 0) KSP residual norm 5.739272e-03
+ 13 (restart 0) KSP residual norm 5.732707e-03
+ 14 (restart 0) KSP residual norm 5.709311e-03
+ 15 (restart 0) KSP residual norm 5.635231e-03
+ 16 (restart 0) KSP residual norm 5.436633e-03
+ 17 (restart 0) KSP residual norm 5.103976e-03
+ 18 (restart 0) KSP residual norm 4.706457e-03
+ 19 (restart 0) KSP residual norm 3.900998e-03
+ 20 (restart 0) KSP residual norm 2.926579e-03
+ 21 (restart 0) KSP residual norm 2.065166e-03
+ 22 (restart 0) KSP residual norm 1.396918e-03
+ 23 (restart 0) KSP residual norm 9.309686e-04
+ 24 (restart 0) KSP residual norm 6.783871e-04
+ 25 (restart 0) KSP residual norm 4.905015e-04
+ 26 (restart 0) KSP residual norm 2.964851e-04
+ 27 (restart 0) KSP residual norm 1.658385e-04
+ 28 (restart 0) KSP residual norm 9.195507e-05
+ 29 (restart 0) KSP residual norm 5.263050e-05
+ 30 (restart 0) KSP residual norm 3.216556e-05
+ 31 (restart 0) KSP residual norm 1.975545e-05
+ 32 (restart 0) KSP residual norm 1.127293e-05
+ 33 (restart 0) KSP residual norm 6.074091e-06
+ 34 (restart 0) KSP residual norm 3.275362e-06
+ 35 (restart 0) KSP residual norm 1.798761e-06
+ 36 (restart 0) KSP residual norm 1.007290e-06
+ 37 (restart 0) KSP residual norm 5.626735e-07
+ 38 (restart 0) KSP residual norm 3.095553e-07
+ 39 (restart 0) KSP residual norm 1.717792e-07
+ 40 (restart 0) KSP residual norm 9.316245e-08
+ 41 (restart 0) KSP residual norm 4.875074e-08
+ 42 (restart 0) KSP residual norm 2.543361e-08
+FGMRES solver converged in 42 iterations (avg. reduction factor: 6.379e-01)
+ Sol. ||E|| = 8.446956e+01 (||RHS|| = 4.036945e+00)
+ Field energy E (5.405e-11 J) + H (3.923e-11 J) = 9.327e-11 J
+ S[1][2] = +0.000e+00+0.000e+00i, |S[1][2]| = -inf, arg(S[1][2]) = +0.000e+00
+ S[2][2] = -1.317e-01+1.436e-01i, |S[2][2]| = -1.421e+01, arg(S[2][2]) = +1.325e+02
+ S[3][2] = -7.186e-01-6.676e-01i, |S[3][2]| = -1.682e-01, arg(S[3][2]) = -1.371e+02
+ Updating solution error estimates
+
+It 13/21: ω/2π = 5.225e+00 GHz (total elapsed time = 4.59e+03 s)
+
+  Residual norms for FGMRES solve
+  0 (restart 0) KSP residual norm 5.524574e-04
+  1 (restart 0) KSP residual norm 5.513183e-04
+  2 (restart 0) KSP residual norm 5.491850e-04
+  3 (restart 0) KSP residual norm 5.474106e-04
+  4 (restart 0) KSP residual norm 5.438411e-04
+  5 (restart 0) KSP residual norm 5.430988e-04
+  6 (restart 0) KSP residual norm 5.429117e-04
+  7 (restart 0) KSP residual norm 5.419489e-04
+  8 (restart 0) KSP residual norm 5.409984e-04
+  9 (restart 0) KSP residual norm 5.369379e-04
+ 10 (restart 0) KSP residual norm 5.317529e-04
+ 11 (restart 0) KSP residual norm 5.253361e-04
+ 12 (restart 0) KSP residual norm 4.992797e-04
+ 13 (restart 0) KSP residual norm 4.239486e-04
+ 14 (restart 0) KSP residual norm 3.540831e-04
+ 15 (restart 0) KSP residual norm 2.595410e-04
+ 16 (restart 0) KSP residual norm 1.606400e-04
+ 17 (restart 0) KSP residual norm 9.591897e-05
+ 18 (restart 0) KSP residual norm 5.519272e-05
+ 19 (restart 0) KSP residual norm 3.212830e-05
+ 20 (restart 0) KSP residual norm 2.164095e-05
+ 21 (restart 0) KSP residual norm 1.574283e-05
+ 22 (restart 0) KSP residual norm 1.015194e-05
+ 23 (restart 0) KSP residual norm 6.520907e-06
+ 24 (restart 0) KSP residual norm 4.235533e-06
+ 25 (restart 0) KSP residual norm 2.793453e-06
+ 26 (restart 0) KSP residual norm 1.893230e-06
+ 27 (restart 0) KSP residual norm 1.262522e-06
+ 28 (restart 0) KSP residual norm 7.922779e-07
+ 29 (restart 0) KSP residual norm 4.694343e-07
+ 30 (restart 0) KSP residual norm 2.661314e-07
+ 31 (restart 0) KSP residual norm 1.501342e-07
+ 32 (restart 0) KSP residual norm 8.747069e-08
+ 33 (restart 0) KSP residual norm 5.074396e-08
+ 34 (restart 0) KSP residual norm 2.861888e-08
+FGMRES solver converged in 34 iterations (avg. reduction factor: 5.758e-01)
+ Sol. ||E|| = 7.355555e+01 (||RHS|| = 4.037718e+00)
+ Field energy E (3.949e-11 J) + H (3.908e-11 J) = 7.857e-11 J
+ S[1][2] = +0.000e+00+0.000e+00i, |S[1][2]| = -inf, arg(S[1][2]) = +0.000e+00
+ S[2][2] = -1.315e-01+1.435e-01i, |S[2][2]| = -1.421e+01, arg(S[2][2]) = +1.325e+02
+ S[3][2] = -7.190e-01-6.672e-01i, |S[3][2]| = -1.679e-01, arg(S[3][2]) = -1.371e+02
+ Updating solution error estimates
+
+It 14/21: ω/2π = 5.226e+00 GHz (total elapsed time = 4.98e+03 s)
+
+  Residual norms for FGMRES solve
+  0 (restart 0) KSP residual norm 5.513208e-04
+  1 (restart 0) KSP residual norm 5.501041e-04
+  2 (restart 0) KSP residual norm 5.463848e-04
+  3 (restart 0) KSP residual norm 5.414838e-04
+  4 (restart 0) KSP residual norm 5.315135e-04
+  5 (restart 0) KSP residual norm 5.232578e-04
+  6 (restart 0) KSP residual norm 5.226331e-04
+  7 (restart 0) KSP residual norm 5.196155e-04
+  8 (restart 0) KSP residual norm 5.169478e-04
+  9 (restart 0) KSP residual norm 5.088552e-04
+ 10 (restart 0) KSP residual norm 4.993153e-04
+ 11 (restart 0) KSP residual norm 4.828615e-04
+ 12 (restart 0) KSP residual norm 4.281033e-04
+ 13 (restart 0) KSP residual norm 3.215768e-04
+ 14 (restart 0) KSP residual norm 2.481815e-04
+ 15 (restart 0) KSP residual norm 1.662355e-04
+ 16 (restart 0) KSP residual norm 9.753398e-05
+ 17 (restart 0) KSP residual norm 5.685512e-05
+ 18 (restart 0) KSP residual norm 3.284083e-05
+ 19 (restart 0) KSP residual norm 1.902580e-05
+ 20 (restart 0) KSP residual norm 1.281218e-05
+ 21 (restart 0) KSP residual norm 9.008270e-06
+ 22 (restart 0) KSP residual norm 5.547491e-06
+ 23 (restart 0) KSP residual norm 3.447575e-06
+ 24 (restart 0) KSP residual norm 2.217649e-06
+ 25 (restart 0) KSP residual norm 1.480574e-06
+ 26 (restart 0) KSP residual norm 1.016682e-06
+ 27 (restart 0) KSP residual norm 6.823158e-07
+ 28 (restart 0) KSP residual norm 4.351556e-07
+ 29 (restart 0) KSP residual norm 2.598016e-07
+ 30 (restart 0) KSP residual norm 1.449071e-07
+ 31 (restart 0) KSP residual norm 8.033284e-08
+ 32 (restart 0) KSP residual norm 4.695124e-08
+ 33 (restart 0) KSP residual norm 2.820536e-08
+FGMRES solver converged in 33 iterations (avg. reduction factor: 5.660e-01)
+ Sol. ||E|| = 7.135306e+01 (||RHS|| = 4.038491e+00)
+ Field energy E (3.679e-11 J) + H (3.905e-11 J) = 7.584e-11 J
+ S[1][2] = +0.000e+00+0.000e+00i, |S[1][2]| = -inf, arg(S[1][2]) = +0.000e+00
+ S[2][2] = -1.313e-01+1.435e-01i, |S[2][2]| = -1.422e+01, arg(S[2][2]) = +1.325e+02
+ S[3][2] = -7.194e-01-6.668e-01i, |S[3][2]| = -1.676e-01, arg(S[3][2]) = -1.372e+02
+ Updating solution error estimates
+
+It 15/21: ω/2π = 5.227e+00 GHz (total elapsed time = 5.35e+03 s)
+
+  Residual norms for FGMRES solve
+  0 (restart 0) KSP residual norm 5.510769e-04
+  1 (restart 0) KSP residual norm 5.498444e-04
+  2 (restart 0) KSP residual norm 5.455894e-04
+  3 (restart 0) KSP residual norm 5.387897e-04
+  4 (restart 0) KSP residual norm 5.232894e-04
+  5 (restart 0) KSP residual norm 5.004115e-04
+  6 (restart 0) KSP residual norm 4.950563e-04
+  7 (restart 0) KSP residual norm 4.882048e-04
+  8 (restart 0) KSP residual norm 4.831458e-04
+  9 (restart 0) KSP residual norm 4.714560e-04
+ 10 (restart 0) KSP residual norm 4.585241e-04
+ 11 (restart 0) KSP residual norm 4.346343e-04
+ 12 (restart 0) KSP residual norm 3.657052e-04
+ 13 (restart 0) KSP residual norm 2.588105e-04
+ 14 (restart 0) KSP residual norm 1.941582e-04
+ 15 (restart 0) KSP residual norm 1.269697e-04
+ 16 (restart 0) KSP residual norm 7.371540e-05
+ 17 (restart 0) KSP residual norm 4.276313e-05
+ 18 (restart 0) KSP residual norm 2.467006e-05
+ 19 (restart 0) KSP residual norm 1.426688e-05
+ 20 (restart 0) KSP residual norm 9.604547e-06
+ 21 (restart 0) KSP residual norm 6.726077e-06
+ 22 (restart 0) KSP residual norm 4.123168e-06
+ 23 (restart 0) KSP residual norm 2.556154e-06
+ 24 (restart 0) KSP residual norm 1.643411e-06
+ 25 (restart 0) KSP residual norm 1.102087e-06
+ 26 (restart 0) KSP residual norm 7.596832e-07
+ 27 (restart 0) KSP residual norm 5.087157e-07
+ 28 (restart 0) KSP residual norm 3.229146e-07
+ 29 (restart 0) KSP residual norm 1.903436e-07
+ 30 (restart 0) KSP residual norm 1.042740e-07
+ 31 (restart 0) KSP residual norm 5.725443e-08
+ 32 (restart 0) KSP residual norm 3.336707e-08
+FGMRES solver converged in 32 iterations (avg. reduction factor: 5.590e-01)
+ Sol. ||E|| = 7.056717e+01 (||RHS|| = 4.039264e+00)
+ Field energy E (3.585e-11 J) + H (3.903e-11 J) = 7.489e-11 J
+ S[1][2] = +0.000e+00+0.000e+00i, |S[1][2]| = -inf, arg(S[1][2]) = +0.000e+00
+ S[2][2] = -1.312e-01+1.435e-01i, |S[2][2]| = -1.422e+01, arg(S[2][2]) = +1.324e+02
+ S[3][2] = -7.197e-01-6.665e-01i, |S[3][2]| = -1.675e-01, arg(S[3][2]) = -1.372e+02
+ Updating solution error estimates
+
+It 16/21: ω/2π = 5.228e+00 GHz (total elapsed time = 5.72e+03 s)
+
+  Residual norms for FGMRES solve
+  0 (restart 0) KSP residual norm 5.509676e-04
+  1 (restart 0) KSP residual norm 5.497300e-04
+  2 (restart 0) KSP residual norm 5.452496e-04
+  3 (restart 0) KSP residual norm 5.374528e-04
+  4 (restart 0) KSP residual norm 5.183722e-04
+  5 (restart 0) KSP residual norm 4.791290e-04
+  6 (restart 0) KSP residual norm 4.641275e-04
+  7 (restart 0) KSP residual norm 4.516827e-04
+  8 (restart 0) KSP residual norm 4.437890e-04
+  9 (restart 0) KSP residual norm 4.292752e-04
+ 10 (restart 0) KSP residual norm 4.141270e-04
+ 11 (restart 0) KSP residual norm 3.857287e-04
+ 12 (restart 0) KSP residual norm 3.125042e-04
+ 13 (restart 0) KSP residual norm 2.142933e-04
+ 14 (restart 0) KSP residual norm 1.587326e-04
+ 15 (restart 0) KSP residual norm 1.027952e-04
+ 16 (restart 0) KSP residual norm 5.943389e-05
+ 17 (restart 0) KSP residual norm 3.439704e-05
+ 18 (restart 0) KSP residual norm 1.982051e-05
+ 19 (restart 0) KSP residual norm 1.145423e-05
+ 20 (restart 0) KSP residual norm 7.711231e-06
+ 21 (restart 0) KSP residual norm 5.397420e-06
+ 22 (restart 0) KSP residual norm 3.308378e-06
+ 23 (restart 0) KSP residual norm 2.052109e-06
+ 24 (restart 0) KSP residual norm 1.320064e-06
+ 25 (restart 0) KSP residual norm 8.872984e-07
+ 26 (restart 0) KSP residual norm 6.127497e-07
+ 27 (restart 0) KSP residual norm 4.097760e-07
+ 28 (restart 0) KSP residual norm 2.592180e-07
+ 29 (restart 0) KSP residual norm 1.516021e-07
+ 30 (restart 0) KSP residual norm 8.227528e-08
+ 31 (restart 0) KSP residual norm 4.489304e-08
+ 32 (restart 0) KSP residual norm 2.608688e-08
+FGMRES solver converged in 32 iterations (avg. reduction factor: 5.547e-01)
+ Sol. ||E|| = 7.020142e+01 (||RHS|| = 4.040036e+00)
+ Field energy E (3.542e-11 J) + H (3.903e-11 J) = 7.445e-11 J
+ S[1][2] = +0.000e+00+0.000e+00i, |S[1][2]| = -inf, arg(S[1][2]) = +0.000e+00
+ S[2][2] = -1.310e-01+1.435e-01i, |S[2][2]| = -1.423e+01, arg(S[2][2]) = +1.324e+02
+ S[3][2] = -7.200e-01-6.662e-01i, |S[3][2]| = -1.673e-01, arg(S[3][2]) = -1.372e+02
+ Updating solution error estimates
+
+It 17/21: ω/2π = 5.229e+00 GHz (total elapsed time = 6.09e+03 s)
+
+  Residual norms for FGMRES solve
+  0 (restart 0) KSP residual norm 5.508981e-04
+  1 (restart 0) KSP residual norm 5.496587e-04
+  2 (restart 0) KSP residual norm 5.450650e-04
+  3 (restart 0) KSP residual norm 5.367130e-04
+  4 (restart 0) KSP residual norm 5.154215e-04
+  5 (restart 0) KSP residual norm 4.614622e-04
+  6 (restart 0) KSP residual norm 4.334609e-04
+  7 (restart 0) KSP residual norm 4.141588e-04
+  8 (restart 0) KSP residual norm 4.033061e-04
+  9 (restart 0) KSP residual norm 3.869045e-04
+ 10 (restart 0) KSP residual norm 3.706525e-04
+ 11 (restart 0) KSP residual norm 3.403412e-04
+ 12 (restart 0) KSP residual norm 2.687091e-04
+ 13 (restart 0) KSP residual norm 1.813047e-04
+ 14 (restart 0) KSP residual norm 1.335271e-04
+ 15 (restart 0) KSP residual norm 8.607750e-05
+ 16 (restart 0) KSP residual norm 4.966593e-05
+ 17 (restart 0) KSP residual norm 2.870185e-05
+ 18 (restart 0) KSP residual norm 1.652633e-05
+ 19 (restart 0) KSP residual norm 9.548718e-06
+ 20 (restart 0) KSP residual norm 6.429284e-06
+ 21 (restart 0) KSP residual norm 4.498535e-06
+ 22 (restart 0) KSP residual norm 2.756993e-06
+ 23 (restart 0) KSP residual norm 1.710367e-06
+ 24 (restart 0) KSP residual norm 1.100485e-06
+ 25 (restart 0) KSP residual norm 7.407111e-07
+ 26 (restart 0) KSP residual norm 5.121398e-07
+ 27 (restart 0) KSP residual norm 3.423974e-07
+ 28 (restart 0) KSP residual norm 2.163346e-07
+ 29 (restart 0) KSP residual norm 1.261040e-07
+ 30 (restart 0) KSP residual norm 6.815973e-08
+ 31 (restart 0) KSP residual norm 3.704154e-08
+FGMRES solver converged in 31 iterations (avg. reduction factor: 5.504e-01)
+ Sol. ||E|| = 7.000277e+01 (||RHS|| = 4.040809e+00)
+ Field energy E (3.518e-11 J) + H (3.903e-11 J) = 7.421e-11 J
+ S[1][2] = +0.000e+00+0.000e+00i, |S[1][2]| = -inf, arg(S[1][2]) = +0.000e+00
+ S[2][2] = -1.309e-01+1.435e-01i, |S[2][2]| = -1.423e+01, arg(S[2][2]) = +1.324e+02
+ S[3][2] = -7.204e-01-6.658e-01i, |S[3][2]| = -1.671e-01, arg(S[3][2]) = -1.373e+02
+ Updating solution error estimates
+
+It 18/21: ω/2π = 5.230e+00 GHz (total elapsed time = 6.48e+03 s)
+
+  Residual norms for FGMRES solve
+  0 (restart 0) KSP residual norm 5.508444e-04
+  1 (restart 0) KSP residual norm 5.496046e-04
+  2 (restart 0) KSP residual norm 5.449472e-04
+  3 (restart 0) KSP residual norm 5.362625e-04
+  4 (restart 0) KSP residual norm 5.135836e-04
+  5 (restart 0) KSP residual norm 4.475632e-04
+  6 (restart 0) KSP residual norm 4.052042e-04
+  7 (restart 0) KSP residual norm 3.783978e-04
+  8 (restart 0) KSP residual norm 3.646861e-04
+  9 (restart 0) KSP residual norm 3.472096e-04
+ 10 (restart 0) KSP residual norm 3.306689e-04
+ 11 (restart 0) KSP residual norm 3.002401e-04
+ 12 (restart 0) KSP residual norm 2.330674e-04
+ 13 (restart 0) KSP residual norm 1.560950e-04
+ 14 (restart 0) KSP residual norm 1.147096e-04
+ 15 (restart 0) KSP residual norm 7.378671e-05
+ 16 (restart 0) KSP residual norm 4.252605e-05
+ 17 (restart 0) KSP residual norm 2.455064e-05
+ 18 (restart 0) KSP residual norm 1.412961e-05
+ 19 (restart 0) KSP residual norm 8.164317e-06
+ 20 (restart 0) KSP residual norm 5.498051e-06
+ 21 (restart 0) KSP residual norm 3.844412e-06
+ 22 (restart 0) KSP residual norm 2.354223e-06
+ 23 (restart 0) KSP residual norm 1.459648e-06
+ 24 (restart 0) KSP residual norm 9.388862e-07
+ 25 (restart 0) KSP residual norm 6.323769e-07
+ 26 (restart 0) KSP residual norm 4.376458e-07
+ 27 (restart 0) KSP residual norm 2.927348e-07
+ 28 (restart 0) KSP residual norm 1.850169e-07
+ 29 (restart 0) KSP residual norm 1.077811e-07
+ 30 (restart 0) KSP residual norm 5.818059e-08
+ 31 (restart 0) KSP residual norm 3.154003e-08
+FGMRES solver converged in 31 iterations (avg. reduction factor: 5.476e-01)
+ Sol. ||E|| = 6.988343e+01 (||RHS|| = 4.041582e+00)
+ Field energy E (3.504e-11 J) + H (3.902e-11 J) = 7.406e-11 J
+ S[1][2] = +0.000e+00+0.000e+00i, |S[1][2]| = -inf, arg(S[1][2]) = +0.000e+00
+ S[2][2] = -1.308e-01+1.435e-01i, |S[2][2]| = -1.424e+01, arg(S[2][2]) = +1.323e+02
+ S[3][2] = -7.207e-01-6.655e-01i, |S[3][2]| = -1.670e-01, arg(S[3][2]) = -1.373e+02
+ Updating solution error estimates
+
+It 19/21: ω/2π = 5.231e+00 GHz (total elapsed time = 6.87e+03 s)
+
+  Residual norms for FGMRES solve
+  0 (restart 0) KSP residual norm 5.507984e-04
+  1 (restart 0) KSP residual norm 5.495588e-04
+  2 (restart 0) KSP residual norm 5.448629e-04
+  3 (restart 0) KSP residual norm 5.359662e-04
+  4 (restart 0) KSP residual norm 5.123924e-04
+  5 (restart 0) KSP residual norm 4.368529e-04
+  6 (restart 0) KSP residual norm 3.802672e-04
+  7 (restart 0) KSP residual norm 3.458191e-04
+  8 (restart 0) KSP residual norm 3.294544e-04
+  9 (restart 0) KSP residual norm 3.114879e-04
+ 10 (restart 0) KSP residual norm 2.951583e-04
+ 11 (restart 0) KSP residual norm 2.656521e-04
+ 12 (restart 0) KSP residual norm 2.039954e-04
+ 13 (restart 0) KSP residual norm 1.363118e-04
+ 14 (restart 0) KSP residual norm 1.001514e-04
+ 15 (restart 0) KSP residual norm 6.436486e-05
+ 16 (restart 0) KSP residual norm 3.707148e-05
+ 17 (restart 0) KSP residual norm 2.138496e-05
+ 18 (restart 0) KSP residual norm 1.230451e-05
+ 19 (restart 0) KSP residual norm 7.111278e-06
+ 20 (restart 0) KSP residual norm 4.789978e-06
+ 21 (restart 0) KSP residual norm 3.346252e-06
+ 22 (restart 0) KSP residual norm 2.046605e-06
+ 23 (restart 0) KSP residual norm 1.267635e-06
+ 24 (restart 0) KSP residual norm 8.149726e-07
+ 25 (restart 0) KSP residual norm 5.492110e-07
+ 26 (restart 0) KSP residual norm 3.803819e-07
+ 27 (restart 0) KSP residual norm 2.545902e-07
+ 28 (restart 0) KSP residual norm 1.610737e-07
+ 29 (restart 0) KSP residual norm 9.390159e-08
+ 30 (restart 0) KSP residual norm 5.068869e-08
+ 31 (restart 0) KSP residual norm 2.743243e-08
+FGMRES solver converged in 31 iterations (avg. reduction factor: 5.451e-01)
+ Sol. ||E|| = 6.980650e+01 (||RHS|| = 4.042354e+00)
+ Field energy E (3.495e-11 J) + H (3.902e-11 J) = 7.397e-11 J
+ S[1][2] = +0.000e+00+0.000e+00i, |S[1][2]| = -inf, arg(S[1][2]) = +0.000e+00
+ S[2][2] = -1.307e-01+1.435e-01i, |S[2][2]| = -1.424e+01, arg(S[2][2]) = +1.323e+02
+ S[3][2] = -7.210e-01-6.652e-01i, |S[3][2]| = -1.668e-01, arg(S[3][2]) = -1.373e+02
+ Updating solution error estimates
+
+It 20/21: ω/2π = 5.232e+00 GHz (total elapsed time = 7.26e+03 s)
+
+  Residual norms for FGMRES solve
+  0 (restart 0) KSP residual norm 5.507566e-04
+  1 (restart 0) KSP residual norm 5.495176e-04
+  2 (restart 0) KSP residual norm 5.447971e-04
+  3 (restart 0) KSP residual norm 5.357587e-04
+  4 (restart 0) KSP residual norm 5.115942e-04
+  5 (restart 0) KSP residual norm 4.286320e-04
+  6 (restart 0) KSP residual norm 3.588003e-04
+  7 (restart 0) KSP residual norm 3.169150e-04
+  8 (restart 0) KSP residual norm 2.981279e-04
+  9 (restart 0) KSP residual norm 2.800417e-04
+ 10 (restart 0) KSP residual norm 2.641842e-04
+ 11 (restart 0) KSP residual norm 2.361085e-04
+ 12 (restart 0) KSP residual norm 1.800834e-04
+ 13 (restart 0) KSP residual norm 1.204263e-04
+ 14 (restart 0) KSP residual norm 8.856644e-05
+ 15 (restart 0) KSP residual norm 5.691177e-05
+ 16 (restart 0) KSP residual norm 3.276650e-05
+ 17 (restart 0) KSP residual norm 1.888965e-05
+ 18 (restart 0) KSP residual norm 1.086742e-05
+ 19 (restart 0) KSP residual norm 6.282687e-06
+ 20 (restart 0) KSP residual norm 4.232935e-06
+ 21 (restart 0) KSP residual norm 2.953722e-06
+ 22 (restart 0) KSP residual norm 1.803512e-06
+ 23 (restart 0) KSP residual norm 1.115460e-06
+ 24 (restart 0) KSP residual norm 7.165743e-07
+ 25 (restart 0) KSP residual norm 4.830406e-07
+ 26 (restart 0) KSP residual norm 3.347692e-07
+ 27 (restart 0) KSP residual norm 2.242430e-07
+ 28 (restart 0) KSP residual norm 1.420957e-07
+ 29 (restart 0) KSP residual norm 8.297183e-08
+ 30 (restart 0) KSP residual norm 4.482302e-08
+ 31 (restart 0) KSP residual norm 2.422844e-08
+FGMRES solver converged in 31 iterations (avg. reduction factor: 5.430e-01)
+ Sol. ||E|| = 6.975427e+01 (||RHS|| = 4.043127e+00)
+ Field energy E (3.489e-11 J) + H (3.902e-11 J) = 7.391e-11 J
+ S[1][2] = +0.000e+00+0.000e+00i, |S[1][2]| = -inf, arg(S[1][2]) = +0.000e+00
+ S[2][2] = -1.305e-01+1.435e-01i, |S[2][2]| = -1.425e+01, arg(S[2][2]) = +1.323e+02
+ S[3][2] = -7.213e-01-6.649e-01i, |S[3][2]| = -1.666e-01, arg(S[3][2]) = -1.373e+02
+ Updating solution error estimates
+
+It 21/21: ω/2π = 5.233e+00 GHz (total elapsed time = 7.63e+03 s)
+
+  Residual norms for FGMRES solve
+  0 (restart 0) KSP residual norm 5.507172e-04
+  1 (restart 0) KSP residual norm 5.494790e-04
+  2 (restart 0) KSP residual norm 5.447427e-04
+  3 (restart 0) KSP residual norm 5.356060e-04
+  4 (restart 0) KSP residual norm 5.110456e-04
+  5 (restart 0) KSP residual norm 4.222936e-04
+  6 (restart 0) KSP residual norm 3.405693e-04
+  7 (restart 0) KSP residual norm 2.916483e-04
+  8 (restart 0) KSP residual norm 2.706543e-04
+  9 (restart 0) KSP residual norm 2.526590e-04
+ 10 (restart 0) KSP residual norm 2.373815e-04
+ 11 (restart 0) KSP residual norm 2.109192e-04
+ 12 (restart 0) KSP residual norm 1.602064e-04
+ 13 (restart 0) KSP residual norm 1.074162e-04
+ 14 (restart 0) KSP residual norm 7.913360e-05
+ 15 (restart 0) KSP residual norm 5.086802e-05
+ 16 (restart 0) KSP residual norm 2.928136e-05
+ 17 (restart 0) KSP residual norm 1.687145e-05
+ 18 (restart 0) KSP residual norm 9.706039e-06
+ 19 (restart 0) KSP residual norm 5.613434e-06
+ 20 (restart 0) KSP residual norm 3.783104e-06
+ 21 (restart 0) KSP residual norm 2.636322e-06
+ 22 (restart 0) KSP residual norm 1.606484e-06
+ 23 (restart 0) KSP residual norm 9.918253e-07
+ 24 (restart 0) KSP residual norm 6.364887e-07
+ 25 (restart 0) KSP residual norm 4.290927e-07
+ 26 (restart 0) KSP residual norm 2.975423e-07
+ 27 (restart 0) KSP residual norm 1.994894e-07
+ 28 (restart 0) KSP residual norm 1.266548e-07
+ 29 (restart 0) KSP residual norm 7.411964e-08
+ 30 (restart 0) KSP residual norm 4.009081e-08
+FGMRES solver converged in 30 iterations (avg. reduction factor: 5.410e-01)
+ Sol. ||E|| = 6.971740e+01 (||RHS|| = 4.043900e+00)
+ Field energy E (3.484e-11 J) + H (3.902e-11 J) = 7.387e-11 J
+ S[1][2] = +0.000e+00+0.000e+00i, |S[1][2]| = -inf, arg(S[1][2]) = +0.000e+00
+ S[2][2] = -1.304e-01+1.435e-01i, |S[2][2]| = -1.425e+01, arg(S[2][2]) = +1.323e+02
+ S[3][2] = -7.217e-01-6.645e-01i, |S[3][2]| = -1.665e-01, arg(S[3][2]) = -1.374e+02
+ Updating solution error estimates
+
+Completed 0 iterations of adaptive mesh refinement (AMR):
+ Indicator norm = 4.956e-01, global unknowns = 2073778
+ Max. iterations = 0, tol. = 1.000e-02
+
+Estimated peak per-rank memory usage is: Min. 850.7M, Max. 871.5M, Avg. 861.2M, Total 5.9G
+Estimated peak per-node memory usage is: Min. 5.9G, Max. 5.9G, Avg. 5.9G, Total 5.9G
+
+Elapsed Time Report (s)           Min.        Max.        Avg.
+==============================================================
+Initialization                   0.162       0.287       0.201
+  Mesh Preprocessing             6.843       6.845       6.843
+Operator Construction            3.747       5.303       4.501
+Linear Solve                   516.776     526.634     521.627
+  Setup                       1092.592    1092.628    1092.613
+  Preconditioner              4163.586    4175.140    4169.794
+  Coarse Solve                 674.729     676.573     675.408
+Estimation                      26.268      28.937      27.914
+  Construction                  19.026      19.064      19.047
+  Solve                       1413.057    1415.157    1414.159
+Postprocessing                  40.013      41.554      40.312
+Disk IO                          1.465       1.465       1.465
+--------------------------------------------------------------
+Total                         7973.931    7973.937    7973.936
+
