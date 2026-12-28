@@ -1,0 +1,20 @@
+# macOS metadata
+.DS_Store
+
+# Jupyter temporary checkpoints
+.ipynb_checkpoints/
+
+# Palace, Gmsh, and ParaView generated meshes and field data
+*.msh
+*.vtu
+*.pvtu
+*.pvd
+
+# Elmer generated mesh and solution data
+*.ep
+*.result
+*.nodes
+*.elements
+*.boundary
+*.header
+*.names
